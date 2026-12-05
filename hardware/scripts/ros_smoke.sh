@@ -11,7 +11,7 @@ with tempfile.TemporaryDirectory() as tmp:
     os.environ['AIRLINK_RUN_DIR']=tmp
     cfg=yaml.safe_load(Path('/opt/airlink/config/hardware.yaml').read_text())
     cfg['positioning'].update(camera_matrix=[900.,0.,640.,0.,900.,360.,0.,0.,1.],distortion=[0.,0.,0.,0.,0.],
-                              camera_R=[1.,0.,0.,0.,-1.,0.,0.,0.,-1.],camera_T=[0.,0.,3.],floor_marker_ids=[-1])
+                              camera_R=[1.,0.,0.,0.,-1.,0.,0.,0.,-1.],camera_T=[0.,0.,3.],floor_marker_ids=[-1],envelope_y=0.6,marker_size_m=0.08)
     config=Path(tmp)/'hardware.yaml';config.write_text(yaml.safe_dump(cfg))
     log=open(Path(tmp)/'launch.log','w+')
     p=subprocess.Popen(['ros2','launch','drona_swarm','hardware.launch.py','config:='+str(config)],stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
@@ -40,7 +40,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert result.get('ok') is False or result.get('success') is False,result
         assert 'Start rejected' in result.get('message',''),result
         image=np.full((720,1280),255,np.uint8);dictionary=cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
-        for mid,x in enumerate((208,496,784,1072)):
+        for mid,x in zip([int(d["marker_id"]) for d in cfg["drones"]],(208,496,784,1072)):
             marker=cv2.aruco.drawMarker(dictionary,mid,30) if not hasattr(cv2.aruco,'generateImageMarker') else cv2.aruco.generateImageMarker(dictionary,mid,30)
             image[345:375,x-15:x+15]=marker
         jpeg=cv2.imencode('.jpg',image)[1].tobytes()
