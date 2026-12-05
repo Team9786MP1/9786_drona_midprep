@@ -1,4 +1,4 @@
-[# Synchronized Multi-Drone Swarm Execution
+# Synchronized Multi-Drone Swarm Execution
 
 Inter IIT Tech Meet 15.0, Drona Aviation problem statement. Four Pluto drones fly coordinated formations ( a line and a
 rotating circle ) in an indoor arena. Their positions come from one overhead camera reading an ArUco tag on each drone.
