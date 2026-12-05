@@ -1,4 +1,4 @@
-# Synchronized Multi-Drone Swarm Execution
+[# Synchronized Multi-Drone Swarm Execution
 
 Inter IIT Tech Meet 15.0, Drona Aviation problem statement. Four Pluto drones fly coordinated formations ( a line and a
 rotating circle ) in an indoor arena. Their positions come from one overhead camera reading an ArUco tag on each drone.
@@ -95,3 +95,4 @@ ros2 launch drona_swarm indoor_rgbd.launch.py vision_mode:=aruco
 | Arena | 3 m x 3 m, floor tags 10-13 at the corners |
 | Tags | ArUco `DICT_4X4_50`, 100 mm; d1 = 0, d2 = 1, d3 = 6, d4 = 3 |
 | Host | Windows 11 laptop, Docker Desktop, Windows Mobile Hotspot ( 2.4 GHz ) |
+](https://github.com/invincible-cs1/Swarm)
