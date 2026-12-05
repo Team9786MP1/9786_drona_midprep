@@ -64,6 +64,15 @@ docker run -d --rm --init --name swarm-airlink -p 8080:8080 -v "${PWD}/config:/c
 python scripts\direct_camera.py --camera <N> --backend msmf
 ```
 
+**Prebuilt image.** Instead of `docker build`, download `swarm-airlink.tar` ( with its `.sha256` ) from the
+[`submission-2026-12-05` release](https://github.com/invincible-cs1/Swarm/releases/tag/submission-2026-12-05) and load it; it is the same stack built from this repository
+( commit `83ae454`, linux/amd64 ) and is tagged `swarm-airlink:2026-11-16`, so use that tag in place of `swarm-airlink:test`:
+
+```powershell
+Get-FileHash swarm-airlink.tar -Algorithm SHA256        # compare with swarm-airlink.tar.sha256
+docker load -i swarm-airlink.tar
+```
+
 Then open http://localhost:8080: flight buttons, live drone status ( link, battery, attitude ) and live charts with
 PNG / CSV / run-report export on one page. Network, tags, calibration and the flight procedure are in
 [`hardware/README.md`](hardware/README.md) section 3.
@@ -95,4 +104,6 @@ ros2 launch drona_swarm indoor_rgbd.launch.py vision_mode:=aruco
 | Arena | 3 m x 3 m, floor tags 10-13 at the corners |
 | Tags | ArUco `DICT_4X4_50`, 100 mm; d1 = 0, d2 = 1, d3 = 6, d4 = 3 |
 | Host | Windows 11 laptop, Docker Desktop, Windows Mobile Hotspot ( 2.4 GHz ) |
-](https://github.com/invincible-cs1/Swarm)
+
+
+Refer the internal Directory readme files for running the simulation and the hardware swarm
