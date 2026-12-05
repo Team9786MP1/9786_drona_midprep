@@ -1,0 +1,435 @@
+time,t_rel,source,category,subject,value,detail
+1796295371.858,0.000,hardware,onboard_mode,swarm,ONBOARD_NOT_READY,ground attitude exceeds 12 degrees
+1796295371.858,0.000,hardware,bridge_state,d1,IDLE,
+1796295371.858,0.000,hardware,drone_link,d1,connected,
+1796295371.858,0.000,hardware,bridge_state,d2,IDLE,
+1796295371.858,0.000,hardware,drone_link,d2,connected,
+1796295371.858,0.000,hardware,bridge_state,d3,IDLE,
+1796295371.858,0.000,hardware,drone_link,d3,lost,
+1796295371.861,0.003,hardware,safety_mode,swarm,WAITING,waiting for all streams
+1796295371.865,0.007,hardware,collision_level,swarm,UNKNOWN,
+1796295371.865,0.007,hardware,collision_level,d1-d2,UNKNOWN,distance=None
+1796295371.865,0.007,hardware,collision_level,d1-d3,UNKNOWN,distance=None
+1796295371.865,0.007,hardware,collision_level,d2-d3,UNKNOWN,distance=None
+1796295371.879,0.020,hardware,mission,swarm,line,
+1796295371.879,0.020,hardware,mission_phase,swarm,idle,awaiting valid vision
+1796295371.888,0.029,hardware,drone_link,d3,connected,
+1796295371.895,0.037,hardware,localization_valid,d1,invalid,
+1796295371.895,0.037,hardware,localization_valid,d2,invalid,
+1796295371.895,0.037,hardware,localization_valid,d3,invalid,
+1796295372.504,0.646,hardware,localization_phase,swarm,CALIBRATING,waiting for camera intrinsics
+1796295507.857,135.998,hardware,localization_phase,swarm,WAITING_STABLE_VISION,camera pose solved from floor markers (5.02 px)
+1796295508.174,136.315,hardware,collision_level,d1-d3,SAFE,distance=1.2799874568746445
+1796295508.195,136.337,hardware,localization_valid,d1,valid,
+1796295508.195,136.337,hardware,localization_valid,d3,valid,
+1796295508.290,136.431,hardware,localization_phase,swarm,TRACKING,nominal
+1796295508.295,136.437,hardware,localization_valid,d2,valid,
+1796295508.316,136.457,hardware,collision_level,swarm,ADVISORY,
+1796295508.316,136.457,hardware,collision_level,d1-d2,ADVISORY,distance=0.6398279696425022
+1796295508.316,136.457,hardware,collision_level,d2-d3,SAFE,distance=0.6510415866914526
+1796295508.416,136.557,hardware,collision_level,d2-d3,ADVISORY,distance=0.6499816033200312
+1796295508.516,136.658,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295508.575,136.716,hardware,localization_phase,swarm,TRACKING,nominal
+1796295509.115,137.257,hardware,collision_level,d2-d3,SAFE,distance=0.6516060763385719
+1796295509.126,137.268,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295509.165,137.307,hardware,collision_level,d2-d3,ADVISORY,distance=0.6495509639869951
+1796295509.178,137.319,hardware,localization_phase,swarm,TRACKING,nominal
+1796295509.265,137.407,hardware,collision_level,d2-d3,SAFE,distance=0.6506079791301205
+1796295509.308,137.450,hardware,onboard_mode,swarm,ONBOARD_READY,ready; awaiting explicit mission start
+1796295509.365,137.507,hardware,collision_level,d2-d3,ADVISORY,distance=0.6490063213353146
+1796295509.788,137.930,hardware,onboard_mode,swarm,ONBOARD_NOT_READY,d3: telemetry stale
+1796295509.798,137.940,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected; d3: marker not detected
+1796295509.914,138.056,hardware,localization_phase,swarm,LOST,d2: marker not detected; d3: marker not detected
+1796295509.915,138.057,hardware,collision_level,swarm,UNKNOWN,
+1796295509.915,138.057,hardware,collision_level,d1-d2,UNKNOWN,distance=None
+1796295509.915,138.057,hardware,collision_level,d2-d3,UNKNOWN,distance=None
+1796295509.945,138.087,hardware,localization_valid,d2,invalid,
+1796295509.978,138.120,hardware,localization_phase,swarm,TRACKING,nominal
+1796295509.995,138.137,hardware,localization_valid,d2,valid,
+1796295510.015,138.157,hardware,collision_level,swarm,ADVISORY,
+1796295510.015,138.157,hardware,collision_level,d1-d2,ADVISORY,distance=0.6389983104120018
+1796295510.015,138.157,hardware,collision_level,d2-d3,SAFE,distance=0.6504464025999247
+1796295510.065,138.207,hardware,collision_level,d2-d3,ADVISORY,distance=0.6479087303026475
+1796295510.673,138.815,hardware,collision_level,d2-d3,SAFE,distance=0.6515386508927298
+1796295510.849,138.990,hardware,onboard_mode,swarm,ONBOARD_READY,ready; awaiting explicit mission start
+1796295510.856,138.997,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295510.867,139.008,hardware,collision_level,d2-d3,ADVISORY,distance=0.6492012041540643
+1796295510.981,139.122,hardware,localization_phase,swarm,LOST,d2: marker not detected
+1796295510.995,139.137,hardware,localization_valid,d2,invalid,
+1796295511.016,139.157,hardware,collision_level,swarm,UNKNOWN,
+1796295511.016,139.157,hardware,collision_level,d1-d2,UNKNOWN,distance=None
+1796295511.016,139.157,hardware,collision_level,d2-d3,UNKNOWN,distance=None
+1796295511.145,139.286,hardware,localization_phase,swarm,TRACKING,nominal
+1796295511.146,139.287,hardware,localization_valid,d2,valid,
+1796295511.166,139.307,hardware,collision_level,swarm,ADVISORY,
+1796295511.166,139.307,hardware,collision_level,d1-d2,ADVISORY,distance=0.6386123753088324
+1796295511.166,139.307,hardware,collision_level,d2-d3,ADVISORY,distance=0.6483468954993913
+1796295512.216,140.357,hardware,collision_level,d2-d3,SAFE,distance=0.6511587721583927
+1796295512.315,140.457,hardware,collision_level,d2-d3,ADVISORY,distance=0.6497581550630752
+1796295512.665,140.807,hardware,collision_level,d2-d3,SAFE,distance=0.6500208215226934
+1796295512.716,140.857,hardware,collision_level,d2-d3,ADVISORY,distance=0.6479696217740695
+1796295512.897,141.039,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295512.915,141.057,hardware,collision_level,d2-d3,SAFE,distance=0.6517384917986611
+1796295512.960,141.101,hardware,localization_phase,swarm,TRACKING,nominal
+1796295513.065,141.207,hardware,collision_level,d2-d3,ADVISORY,distance=0.6461441897606465
+1796295513.265,141.407,hardware,collision_level,d2-d3,SAFE,distance=0.6500712891441955
+1796295513.365,141.507,hardware,collision_level,d2-d3,ADVISORY,distance=0.649213752841448
+1796295513.889,142.031,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected; d3: marker not detected
+1796295514.002,142.143,hardware,localization_phase,swarm,TRACKING,nominal
+1796295514.015,142.157,hardware,collision_level,d2-d3,SAFE,distance=0.650754602008855
+1796295514.215,142.357,hardware,collision_level,d2-d3,ADVISORY,distance=0.6495860614673515
+1796295514.965,143.107,hardware,collision_level,d2-d3,SAFE,distance=0.6504178026573147
+1796295515.015,143.157,hardware,collision_level,d2-d3,ADVISORY,distance=0.6491200740256742
+1796295515.265,143.407,hardware,collision_level,d2-d3,SAFE,distance=0.6500812750689173
+1796295515.315,143.457,hardware,collision_level,d2-d3,ADVISORY,distance=0.6492573222441957
+1796295515.465,143.607,hardware,collision_level,d2-d3,SAFE,distance=0.6508893655509786
+1796295515.515,143.657,hardware,collision_level,d2-d3,ADVISORY,distance=0.6491462146619097
+1796295515.865,144.007,hardware,collision_level,d2-d3,SAFE,distance=0.6501148379447346
+1796295516.015,144.157,hardware,collision_level,d2-d3,ADVISORY,distance=0.6498273450709904
+1796295516.370,144.512,hardware,collision_level,d2-d3,SAFE,distance=0.6502134816315566
+1796295516.597,144.739,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295516.615,144.757,hardware,collision_level,d2-d3,ADVISORY,distance=0.6502464451658801
+1796295516.647,144.789,hardware,localization_phase,swarm,TRACKING,nominal
+1796295517.315,145.457,hardware,collision_level,d2-d3,SAFE,distance=0.6513569102079522
+1796295517.365,145.507,hardware,collision_level,d2-d3,ADVISORY,distance=0.6491285905862784
+1796295518.415,146.557,hardware,collision_level,d2-d3,SAFE,distance=0.6504123199508195
+1796295518.515,146.657,hardware,collision_level,d2-d3,ADVISORY,distance=0.649706212334233
+1796295518.715,146.857,hardware,collision_level,d2-d3,SAFE,distance=0.6503227933654624
+1796295518.916,147.057,hardware,collision_level,d2-d3,ADVISORY,distance=0.6484923591528144
+1796295519.215,147.357,hardware,collision_level,d2-d3,SAFE,distance=0.651075323446112
+1796295519.265,147.407,hardware,collision_level,d2-d3,ADVISORY,distance=0.6497849985577795
+1796295519.517,147.658,hardware,collision_level,d2-d3,SAFE,distance=0.6519308438214085
+1796295519.715,147.857,hardware,collision_level,d2-d3,ADVISORY,distance=0.6487429939748741
+1796295520.165,148.307,hardware,collision_level,d2-d3,SAFE,distance=0.6506770525311818
+1796295520.215,148.357,hardware,collision_level,d2-d3,ADVISORY,distance=0.6485959500423186
+1796295520.815,148.957,hardware,collision_level,d2-d3,SAFE,distance=0.6505068122427621
+1796295521.015,149.157,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295521.016,149.158,hardware,collision_level,d2-d3,ADVISORY,distance=0.6499447554251367
+1796295521.067,149.209,hardware,localization_phase,swarm,TRACKING,nominal
+1796295521.315,149.457,hardware,collision_level,d2-d3,SAFE,distance=0.6507066875765776
+1796295521.415,149.557,hardware,collision_level,d2-d3,ADVISORY,distance=0.6498073458257665
+1796295521.647,149.789,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295521.722,149.864,hardware,localization_phase,swarm,TRACKING,nominal
+1796295521.865,150.007,hardware,collision_level,d2-d3,SAFE,distance=0.6504324843095148
+1796295521.916,150.057,hardware,collision_level,d2-d3,ADVISORY,distance=0.6490265120015348
+1796295522.365,150.507,hardware,collision_level,d2-d3,SAFE,distance=0.6514943394157808
+1796295522.415,150.557,hardware,collision_level,d2-d3,ADVISORY,distance=0.6485691593341834
+1796295522.615,150.757,hardware,collision_level,d2-d3,SAFE,distance=0.6510888957981049
+1796295522.665,150.807,hardware,collision_level,d2-d3,ADVISORY,distance=0.649951985098083
+1796295522.765,150.907,hardware,collision_level,d2-d3,SAFE,distance=0.6503680734068245
+1796295522.815,150.957,hardware,collision_level,d2-d3,ADVISORY,distance=0.6490144494863559
+1796295523.064,151.206,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295523.116,151.257,hardware,localization_phase,swarm,TRACKING,nominal
+1796295523.215,151.357,hardware,collision_level,d2-d3,SAFE,distance=0.6510960018234501
+1796295523.465,151.607,hardware,collision_level,d2-d3,ADVISORY,distance=0.6491137906643738
+1796295523.565,151.707,hardware,collision_level,d2-d3,SAFE,distance=0.6504638693497125
+1796295523.615,151.757,hardware,collision_level,d2-d3,ADVISORY,distance=0.6489221175386519
+1796295523.784,151.926,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected; d3: marker not detected
+1796295523.833,151.975,hardware,localization_phase,swarm,TRACKING,d3: marker not detected
+1796295524.215,152.357,hardware,collision_level,d2-d3,SAFE,distance=0.6503456262033613
+1796295524.315,152.457,hardware,collision_level,d2-d3,ADVISORY,distance=0.6491227264100964
+1796295524.517,152.659,hardware,collision_level,d2-d3,SAFE,distance=0.6503228732103992
+1796295524.565,152.707,hardware,collision_level,d2-d3,ADVISORY,distance=0.6488466276605463
+1796295525.015,153.157,hardware,collision_level,d2-d3,SAFE,distance=0.6508853641265651
+1796295525.065,153.207,hardware,collision_level,d2-d3,ADVISORY,distance=0.6494352041582913
+1796295525.565,153.707,hardware,collision_level,d2-d3,SAFE,distance=0.6509136852083983
+1796295525.615,153.757,hardware,collision_level,d2-d3,ADVISORY,distance=0.6493469528249572
+1796295525.944,154.086,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected; d3: marker not detected
+1796295526.015,154.157,hardware,collision_level,d2-d3,SAFE,distance=0.6502608312024394
+1796295526.044,154.185,hardware,localization_phase,swarm,TRACKING,nominal
+1796295526.278,154.420,hardware,localization_phase,swarm,DEGRADED,d3: marker not detected
+1796295526.377,154.518,hardware,localization_phase,swarm,TRACKING,nominal
+1796295526.465,154.607,hardware,collision_level,d2-d3,ADVISORY,distance=0.6503448116804523
+1796295526.515,154.657,hardware,collision_level,d2-d3,SAFE,distance=0.652281019035721
+1796295526.715,154.857,hardware,collision_level,d2-d3,ADVISORY,distance=0.6493706897175997
+1796295527.015,155.157,hardware,collision_level,d2-d3,SAFE,distance=0.6505998504565571
+1796295527.065,155.207,hardware,collision_level,d2-d3,ADVISORY,distance=0.6498717560657407
+1796295527.365,155.507,hardware,collision_level,d2-d3,SAFE,distance=0.6500918840734587
+1796295527.415,155.557,hardware,collision_level,d2-d3,ADVISORY,distance=0.6499449437330758
+1796295527.615,155.757,hardware,collision_level,d2-d3,SAFE,distance=0.650290894897695
+1796295527.715,155.857,hardware,collision_level,d2-d3,ADVISORY,distance=0.6497822322432705
+1796295527.765,155.907,hardware,collision_level,d2-d3,SAFE,distance=0.6505375939707784
+1796295528.015,156.157,hardware,collision_level,d2-d3,ADVISORY,distance=0.64855471021207
+1796295528.415,156.557,hardware,collision_level,d2-d3,SAFE,distance=0.6505178233592008
+1796295528.437,156.579,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295528.530,156.672,hardware,localization_phase,swarm,TRACKING,nominal
+1796295528.565,156.707,hardware,collision_level,d2-d3,ADVISORY,distance=0.6486433436621483
+1796295529.665,157.807,hardware,collision_level,d2-d3,SAFE,distance=0.6510853848880089
+1796295529.865,158.007,hardware,collision_level,d2-d3,ADVISORY,distance=0.6490325751310633
+1796295530.265,158.407,hardware,collision_level,d2-d3,SAFE,distance=0.6502075753217028
+1796295530.316,158.457,hardware,collision_level,d2-d3,ADVISORY,distance=0.6495370180593193
+1796295530.465,158.607,hardware,collision_level,d2-d3,SAFE,distance=0.6506935788275465
+1796295530.615,158.757,hardware,collision_level,d2-d3,ADVISORY,distance=0.6494599511438091
+1796295531.315,159.457,hardware,collision_level,d2-d3,SAFE,distance=0.6507201866838982
+1796295531.415,159.557,hardware,collision_level,d2-d3,ADVISORY,distance=0.6491024149158923
+1796295531.715,159.857,hardware,collision_level,d2-d3,SAFE,distance=0.6511265674581459
+1796295531.765,159.907,hardware,collision_level,d2-d3,ADVISORY,distance=0.6494993927643148
+1796295532.076,160.218,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295532.202,160.344,hardware,localization_phase,swarm,TRACKING,nominal
+1796295532.215,160.357,hardware,collision_level,d2-d3,SAFE,distance=0.650275771743008
+1796295532.265,160.406,hardware,collision_level,d2-d3,ADVISORY,distance=0.6492871390739061
+1796295532.515,160.657,hardware,collision_level,d2-d3,SAFE,distance=0.6508148915669874
+1796295532.565,160.707,hardware,collision_level,d2-d3,ADVISORY,distance=0.6497525603227317
+1796295532.765,160.907,hardware,collision_level,d2-d3,SAFE,distance=0.6500372640192803
+1796295532.965,161.107,hardware,collision_level,d2-d3,ADVISORY,distance=0.6492037027545223
+1796295533.036,161.178,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295533.148,161.289,hardware,localization_phase,swarm,TRACKING,nominal
+1796295533.215,161.357,hardware,collision_level,d2-d3,SAFE,distance=0.6500687958618956
+1796295533.265,161.407,hardware,collision_level,d2-d3,ADVISORY,distance=0.6492561551850587
+1796295533.515,161.657,hardware,collision_level,d2-d3,SAFE,distance=0.6509865769514518
+1796295533.565,161.707,hardware,collision_level,d2-d3,ADVISORY,distance=0.6494176060836837
+1796295534.315,162.457,hardware,collision_level,d2-d3,SAFE,distance=0.6518441167840937
+1796295534.565,162.707,hardware,collision_level,d2-d3,ADVISORY,distance=0.6498084877504716
+1796295534.838,162.980,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295534.893,163.035,hardware,localization_phase,swarm,TRACKING,nominal
+1796295535.265,163.407,hardware,collision_level,d2-d3,SAFE,distance=0.6502709938671793
+1796295535.365,163.507,hardware,collision_level,d2-d3,ADVISORY,distance=0.6477137403573883
+1796295535.565,163.707,hardware,collision_level,d2-d3,SAFE,distance=0.6503603423028455
+1796295535.715,163.857,hardware,collision_level,d2-d3,ADVISORY,distance=0.6499419003674456
+1796295535.765,163.907,hardware,collision_level,d2-d3,SAFE,distance=0.6506776209540376
+1796295535.865,164.007,hardware,collision_level,d2-d3,ADVISORY,distance=0.6484290403505659
+1796295536.013,164.154,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295536.135,164.276,hardware,localization_phase,swarm,TRACKING,nominal
+1796295536.565,164.707,hardware,collision_level,d2-d3,SAFE,distance=0.6505768314406737
+1796295536.615,164.757,hardware,collision_level,d2-d3,ADVISORY,distance=0.6499217634961237
+1796295537.265,165.407,hardware,collision_level,d2-d3,SAFE,distance=0.6503431481923044
+1796295537.315,165.457,hardware,collision_level,d2-d3,ADVISORY,distance=0.6497368273226972
+1796295537.565,165.707,hardware,collision_level,d2-d3,SAFE,distance=0.6502567655761522
+1796295537.665,165.807,hardware,collision_level,d2-d3,ADVISORY,distance=0.6491587825243651
+1796295537.815,165.957,hardware,collision_level,d2-d3,SAFE,distance=0.6509479812045575
+1796295537.916,166.057,hardware,collision_level,d2-d3,ADVISORY,distance=0.6492197663550872
+1796295538.015,166.157,hardware,collision_level,d2-d3,SAFE,distance=0.6511980089452987
+1796295538.115,166.257,hardware,collision_level,d2-d3,ADVISORY,distance=0.6493158382762891
+1796295538.150,166.292,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295538.204,166.346,hardware,localization_phase,swarm,TRACKING,nominal
+1796295538.565,166.707,hardware,collision_level,d2-d3,SAFE,distance=0.6508607382935226
+1796295538.715,166.857,hardware,collision_level,d2-d3,ADVISORY,distance=0.6489640491261162
+1796295538.984,167.126,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295539.116,167.257,hardware,localization_phase,swarm,LOST,d2: marker not detected
+1796295539.145,167.287,hardware,localization_valid,d2,invalid,
+1796295539.165,167.307,hardware,collision_level,swarm,UNKNOWN,
+1796295539.165,167.307,hardware,collision_level,d1-d2,UNKNOWN,distance=None
+1796295539.165,167.307,hardware,collision_level,d2-d3,UNKNOWN,distance=None
+1796295539.198,167.340,hardware,localization_phase,swarm,TRACKING,nominal
+1796295539.215,167.357,hardware,collision_level,swarm,ADVISORY,
+1796295539.215,167.357,hardware,collision_level,d1-d2,ADVISORY,distance=0.635400152734308
+1796295539.215,167.357,hardware,collision_level,d2-d3,ADVISORY,distance=0.6492973624621862
+1796295539.245,167.387,hardware,localization_valid,d2,valid,
+1796295539.712,167.853,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295539.792,167.934,hardware,localization_phase,swarm,TRACKING,nominal
+1796295539.816,167.957,hardware,collision_level,d2-d3,SAFE,distance=0.6513731717597514
+1796295539.865,168.007,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295539.865,168.007,hardware,collision_level,d2-d3,ADVISORY,distance=0.6481692225859363
+1796295539.934,168.076,hardware,localization_phase,swarm,TRACKING,nominal
+1796295540.065,168.207,hardware,collision_level,d2-d3,SAFE,distance=0.6503841485143582
+1796295540.115,168.257,hardware,collision_level,d2-d3,ADVISORY,distance=0.6495252838652765
+1796295540.338,168.479,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295540.397,168.539,hardware,localization_phase,swarm,TRACKING,nominal
+1796295540.465,168.607,hardware,collision_level,d2-d3,SAFE,distance=0.650426855929272
+1796295540.615,168.757,hardware,collision_level,d2-d3,ADVISORY,distance=0.6494248342932709
+1796295540.915,169.057,hardware,collision_level,d2-d3,SAFE,distance=0.650213812361829
+1796295541.015,169.157,hardware,collision_level,d2-d3,ADVISORY,distance=0.6484287338433492
+1796295541.115,169.257,hardware,collision_level,d2-d3,SAFE,distance=0.6506138159843318
+1796295541.265,169.407,hardware,collision_level,d2-d3,ADVISORY,distance=0.6498633744692534
+1796295541.316,169.457,hardware,collision_level,d2-d3,SAFE,distance=0.6500262912304315
+1796295541.415,169.557,hardware,collision_level,d2-d3,ADVISORY,distance=0.6491823967728303
+1796295541.436,169.578,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295541.510,169.652,hardware,localization_phase,swarm,TRACKING,nominal
+1796295541.671,169.812,hardware,localization_phase,swarm,DEGRADED,"no camera frame for 0.25 s (limit 0.35 s): the camera, or the simulator, is not delivering frames fast enough"
+1796295541.802,169.944,hardware,localization_phase,swarm,TRACKING,nominal
+1796295541.915,170.057,hardware,collision_level,d2-d3,SAFE,distance=0.6500637541682801
+1796295541.965,170.107,hardware,collision_level,d2-d3,ADVISORY,distance=0.6496389491626766
+1796295542.215,170.357,hardware,collision_level,d2-d3,SAFE,distance=0.6513067885533416
+1796295542.316,170.457,hardware,collision_level,d2-d3,ADVISORY,distance=0.64921348563375
+1796295542.465,170.607,hardware,collision_level,d2-d3,SAFE,distance=0.6505765077505642
+1796295542.490,170.632,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295542.515,170.657,hardware,collision_level,d2-d3,ADVISORY,distance=0.6483783094844291
+1796295542.561,170.702,hardware,localization_phase,swarm,TRACKING,nominal
+1796295543.066,171.207,hardware,collision_level,d2-d3,SAFE,distance=0.6503200726659908
+1796295543.215,171.357,hardware,collision_level,d2-d3,ADVISORY,distance=0.6467715531088946
+1796295543.325,171.467,hardware,localization_phase,swarm,DEGRADED,d3: marker not detected
+1796295543.399,171.541,hardware,localization_phase,swarm,TRACKING,nominal
+1796295543.615,171.757,hardware,collision_level,d2-d3,SAFE,distance=0.6517730459249302
+1796295543.866,172.007,hardware,collision_level,d2-d3,ADVISORY,distance=0.6497185983721504
+1796295544.565,172.707,hardware,collision_level,d2-d3,SAFE,distance=0.6500671449066728
+1796295544.615,172.757,hardware,collision_level,d2-d3,ADVISORY,distance=0.6481399700330185
+1796295544.665,172.807,hardware,collision_level,d2-d3,SAFE,distance=0.6500302593617496
+1796295544.716,172.857,hardware,collision_level,d2-d3,ADVISORY,distance=0.6498470654711657
+1796295544.965,173.107,hardware,collision_level,d2-d3,SAFE,distance=0.6500360598047847
+1796295545.165,173.307,hardware,collision_level,d2-d3,ADVISORY,distance=0.6498926202981649
+1796295545.766,173.907,hardware,collision_level,d2-d3,SAFE,distance=0.6516925725953624
+1796295545.866,174.008,hardware,collision_level,d2-d3,ADVISORY,distance=0.6480045696284233
+1796295546.565,174.707,hardware,collision_level,d2-d3,SAFE,distance=0.6505489170430461
+1796295546.715,174.857,hardware,collision_level,d2-d3,ADVISORY,distance=0.6484847464349928
+1796295546.866,175.007,hardware,collision_level,d2-d3,SAFE,distance=0.6500545468498384
+1796295547.009,175.150,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295547.076,175.218,hardware,localization_phase,swarm,TRACKING,nominal
+1796295547.115,175.257,hardware,collision_level,d2-d3,ADVISORY,distance=0.6472893723733445
+1796295547.626,175.768,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295547.768,175.909,hardware,localization_phase,swarm,LOST,d2: marker not detected
+1796295547.795,175.937,hardware,localization_valid,d2,invalid,
+1796295547.815,175.957,hardware,collision_level,swarm,UNKNOWN,
+1796295547.815,175.957,hardware,collision_level,d1-d2,UNKNOWN,distance=None
+1796295547.815,175.957,hardware,collision_level,d2-d3,UNKNOWN,distance=None
+1796295547.838,175.979,hardware,localization_phase,swarm,TRACKING,nominal
+1796295547.845,175.987,hardware,localization_valid,d2,valid,
+1796295547.866,176.007,hardware,collision_level,swarm,ADVISORY,
+1796295547.866,176.007,hardware,collision_level,d1-d2,ADVISORY,distance=0.6369161565149614
+1796295547.866,176.007,hardware,collision_level,d2-d3,SAFE,distance=0.6524892183123991
+1796295547.965,176.106,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295547.965,176.107,hardware,collision_level,d2-d3,ADVISORY,distance=0.6493144951094827
+1796295548.092,176.234,hardware,localization_phase,swarm,TRACKING,d3: marker not detected
+1796295548.375,176.517,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295548.465,176.607,hardware,collision_level,d2-d3,SAFE,distance=0.6502742224180144
+1796295548.482,176.623,hardware,localization_phase,swarm,TRACKING,nominal
+1796295548.515,176.657,hardware,collision_level,d2-d3,ADVISORY,distance=0.6472972718249136
+1796295548.915,177.057,hardware,collision_level,d2-d3,SAFE,distance=0.6506061905160614
+1796295549.015,177.157,hardware,collision_level,d2-d3,ADVISORY,distance=0.6488718375770538
+1796295549.044,177.186,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295549.102,177.243,hardware,localization_phase,swarm,TRACKING,nominal
+1796295549.115,177.257,hardware,collision_level,d2-d3,SAFE,distance=0.6505122503632511
+1796295549.365,177.507,hardware,collision_level,d2-d3,ADVISORY,distance=0.648399706719228
+1796295549.647,177.789,hardware,localization_phase,swarm,DEGRADED,d3: marker not detected
+1796295549.698,177.840,hardware,localization_phase,swarm,TRACKING,nominal
+1796295550.078,178.219,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295550.160,178.302,hardware,localization_phase,swarm,LOST,d2: marker not detected
+1796295550.165,178.307,hardware,collision_level,swarm,UNKNOWN,
+1796295550.165,178.307,hardware,collision_level,d1-d2,UNKNOWN,distance=None
+1796295550.165,178.307,hardware,collision_level,d2-d3,UNKNOWN,distance=None
+1796295550.195,178.337,hardware,localization_valid,d2,invalid,
+1796295550.241,178.382,hardware,localization_phase,swarm,TRACKING,nominal
+1796295550.245,178.387,hardware,localization_valid,d2,valid,
+1796295550.265,178.407,hardware,collision_level,swarm,ADVISORY,
+1796295550.265,178.407,hardware,collision_level,d1-d2,ADVISORY,distance=0.6372796497461423
+1796295550.265,178.407,hardware,collision_level,d2-d3,SAFE,distance=0.650129681246979
+1796295550.415,178.557,hardware,collision_level,d2-d3,ADVISORY,distance=0.6483757531419225
+1796295550.765,178.907,hardware,collision_level,d2-d3,SAFE,distance=0.6509163424939408
+1796295550.897,179.039,hardware,mission_phase,swarm,takeoff,nominal
+1796295550.904,179.045,hardware,safety_mode,swarm,FLIGHT,nominal
+1796295550.909,179.051,hardware,bridge_state,d1,ARMING,
+1796295550.909,179.051,hardware,bridge_state,d2,ARMING,
+1796295550.909,179.051,hardware,bridge_state,d3,ARMING,
+1796295550.965,179.107,hardware,collision_level,d2-d3,ADVISORY,distance=0.6492603877763792
+1796295551.354,179.496,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295551.415,179.556,hardware,localization_phase,swarm,TRACKING,nominal
+1796295551.509,179.651,hardware,bridge_state,d1,TAKEOFF,
+1796295551.509,179.651,hardware,bridge_state,d2,TAKEOFF,
+1796295551.509,179.651,hardware,bridge_state,d3,TAKEOFF,
+1796295551.765,179.907,hardware,collision_level,d2-d3,SAFE,distance=0.6516417354766227
+1796295551.910,180.051,hardware,localization_phase,swarm,DEGRADED,d2: marker not detected
+1796295551.965,180.107,hardware,collision_level,d2-d3,ADVISORY,distance=0.6494267659766992
+1796295552.024,180.165,hardware,localization_phase,swarm,LOST,d1: marker not detected; d2: gate: outlier rejected
+1796295552.042,180.184,hardware,safety_mode,swarm,HOLD,stale or invalid localization
+1796295552.045,180.187,hardware,localization_valid,d2,invalid,
+1796295552.065,180.207,hardware,collision_level,swarm,UNKNOWN,
+1796295552.065,180.207,hardware,collision_level,d1-d2,UNKNOWN,distance=None
+1796295552.065,180.207,hardware,collision_level,d2-d3,UNKNOWN,distance=None
+1796295552.154,180.296,hardware,localization_phase,swarm,TRACKING,nominal
+1796295552.162,180.303,hardware,safety_mode,swarm,FLIGHT,nominal
+1796295552.165,180.307,hardware,collision_level,swarm,ADVISORY,
+1796295552.165,180.307,hardware,collision_level,d1-d2,ADVISORY,distance=0.6459028214928316
+1796295552.165,180.307,hardware,collision_level,d2-d3,SAFE,distance=0.6795508910885536
+1796295552.195,180.337,hardware,localization_valid,d2,valid,
+1796295552.665,180.807,hardware,collision_level,swarm,SAFE,
+1796295552.665,180.807,hardware,collision_level,d1-d2,SAFE,distance=0.6593920829746625
+1796295553.215,181.357,hardware,collision_level,swarm,ADVISORY,
+1796295553.215,181.357,hardware,collision_level,d1-d2,ADVISORY,distance=0.6505358532917487
+1796295553.281,181.423,hardware,safety_mode,swarm,HOLD,d3: rectangular arena boundary or predicted boundary violation
+1796295553.523,181.665,hardware,safety_mode,swarm,FLIGHT,nominal
+1796295554.651,182.792,hardware,localization_phase,swarm,DEGRADED,d1: marker not detected
+1796295554.706,182.848,hardware,localization_phase,swarm,TRACKING,d2: marker not detected
+1796295555.167,183.308,hardware,collision_level,d2-d3,ADVISORY,distance=0.7599640409911997
+1796295555.265,183.407,hardware,collision_level,d1-d2,SAFE,distance=0.6578302555591503
+1796295555.365,183.507,hardware,collision_level,swarm,SAFE,
+1796295555.365,183.507,hardware,collision_level,d2-d3,SAFE,distance=0.7527061928218048
+1796295556.016,184.158,hardware,collision_level,swarm,ADVISORY,
+1796295556.016,184.158,hardware,collision_level,d1-d2,ADVISORY,distance=0.6793727994020952
+1796295556.402,184.544,hardware,localization_phase,swarm,DEGRADED,d1: marker not detected
+1796295556.466,184.607,hardware,localization_phase,swarm,TRACKING,nominal
+1796295556.513,184.655,hardware,bridge_state,d1,FLIGHT,
+1796295556.513,184.655,hardware,bridge_state,d2,FLIGHT,
+1796295556.513,184.655,hardware,bridge_state,d3,FLIGHT,
+1796295556.879,185.021,hardware,mission_phase,swarm,stabilize,nominal
+1796295556.915,185.057,hardware,collision_level,d2-d3,ADVISORY,distance=0.7156924091425174
+1796295557.015,185.157,hardware,collision_level,d1-d2,SAFE,distance=0.6555904193455726
+1796295558.215,186.357,hardware,collision_level,d1-d2,ADVISORY,distance=0.6840063644090765
+1796295558.465,186.607,hardware,collision_level,d2-d3,SAFE,distance=0.6562550885279455
+1796295559.566,187.708,hardware,collision_level,d2-d3,ADVISORY,distance=0.7427798927130002
+1796295559.879,188.021,hardware,mission_phase,swarm,formation,nominal
+1796295559.966,188.108,hardware,collision_level,swarm,CRITICAL,
+1796295559.966,188.108,hardware,collision_level,d1-d2,SAFE,distance=0.6549042894789107
+1796295559.966,188.108,hardware,collision_level,d2-d3,CRITICAL,distance=0.5706669676411115
+1796295560.565,188.707,hardware,collision_level,swarm,ADVISORY,
+1796295560.565,188.707,hardware,collision_level,d2-d3,ADVISORY,distance=0.4398058251615374
+1796295561.115,189.257,hardware,collision_level,d1-d2,ADVISORY,distance=0.6395633201309913
+1796295561.115,189.257,hardware,collision_level,d2-d3,SAFE,distance=0.6576654738402048
+1796295561.715,189.857,hardware,collision_level,swarm,CRITICAL,
+1796295561.715,189.857,hardware,collision_level,d1-d2,CRITICAL,distance=0.35757019281782143
+1796295561.816,189.957,hardware,collision_level,swarm,ADVISORY,
+1796295561.816,189.957,hardware,collision_level,d1-d2,ADVISORY,distance=0.3867483136982356
+1796295562.465,190.607,hardware,collision_level,d2-d3,ADVISORY,distance=0.7875570552583678
+1796295562.623,190.765,hardware,collision_level,swarm,CRITICAL,
+1796295562.623,190.765,hardware,collision_level,d2-d3,CRITICAL,distance=0.6794159716427515
+1796295562.815,190.957,hardware,collision_level,d1-d2,SAFE,distance=0.6590152937292586
+1796295563.221,191.363,hardware,safety_mode,swarm,SEPARATION_DIVERGE,separation 0.35 m < 0.35 m: d2 and d3: moving apart before landing
+1796295563.715,191.857,hardware,collision_level,swarm,ADVISORY,
+1796295563.715,191.857,hardware,collision_level,d2-d3,ADVISORY,distance=0.3514546971638257
+1796295563.762,191.903,hardware,localization_phase,swarm,DEGRADED,d3: marker not detected
+1796295563.822,191.964,hardware,localization_phase,swarm,TRACKING,nominal
+1796295563.824,191.966,hardware,safety_mode,swarm,SEPARATION_LAND,separation 0.35 m < 0.35 m: d2 and d3: landing the swarm
+1796295563.829,191.970,hardware,onboard_mode,swarm,ONBOARD_LANDING,safety: separation 0.35 m < 0.35 m: d2 and d3: landing the swarm
+1796295563.830,191.972,hardware,emergency,swarm,EMERGENCY LANDING,safety: separation 0.35 m < 0.35 m: d2 and d3: landing the swarm
+1796295563.830,191.972,hardware,bridge_state,d1,LANDING,
+1796295563.830,191.972,hardware,bridge_state,d2,LANDING,
+1796295563.830,191.972,hardware,bridge_state,d3,LANDING,
+1796295563.879,192.020,hardware,mission_phase,swarm,emergency_landing,latched onboard landing; restart nodes only after checking touchdown
+1796295564.116,192.257,hardware,collision_level,d1-d2,ADVISORY,distance=0.7365793543687185
+1796295564.179,192.320,hardware,localization_phase,swarm,DEGRADED,d3: marker not detected
+1796295564.265,192.407,hardware,collision_level,d2-d3,SAFE,distance=0.6953923726081495
+1796295564.308,192.450,hardware,localization_phase,swarm,TRACKING,nominal
+1796295564.565,192.707,hardware,collision_level,swarm,CRITICAL,
+1796295564.565,192.707,hardware,collision_level,d1-d2,CRITICAL,distance=0.5282766705910933
+1796295564.898,193.039,hardware,localization_phase,swarm,DEGRADED,d1: marker not detected; d3: marker not detected
+1796295564.905,193.046,hardware,localization_phase,swarm,LOST,d1: marker not detected; d3: marker not detected
+1796295564.916,193.057,hardware,collision_level,swarm,UNKNOWN,
+1796295564.916,193.057,hardware,collision_level,d1-d2,ADVISORY,distance=0.43212193457438286
+1796295564.916,193.057,hardware,collision_level,d1-d3,UNKNOWN,distance=None
+1796295564.916,193.057,hardware,collision_level,d2-d3,UNKNOWN,distance=None
+1796295564.945,193.087,hardware,localization_valid,d3,invalid,
+1796295564.995,193.137,hardware,localization_valid,d1,invalid,
+1796295565.015,193.157,hardware,collision_level,d1-d2,UNKNOWN,distance=None
+1796295565.095,193.237,hardware,localization_valid,d1,valid,
+1796295565.115,193.257,hardware,collision_level,d1-d2,CRITICAL,distance=0.3374010018848189
+1796295565.365,193.507,hardware,collision_level,d1-d2,ADVISORY,distance=0.3590978278007375
+1796295565.488,193.630,hardware,drone_link,d2,lost,
+1796295565.515,193.657,hardware,collision_level,d1-d2,UNKNOWN,distance=None
+1796295565.545,193.687,hardware,localization_valid,d2,invalid,
+1796295565.630,193.771,hardware,drone_link,d1,lost,
+1796295565.689,193.830,hardware,onboard_mode,swarm,ONBOARD_LANDED,disarmed state confirmed; restart nodes for next run
+1796295565.690,193.831,hardware,bridge_state,d1,LANDED,
+1796295565.690,193.831,hardware,bridge_state,d2,LANDED,
+1796295565.690,193.831,hardware,bridge_state,d3,LANDED,
+1796295565.690,193.831,hardware,drone_link,d3,lost,
+1796295565.745,193.887,hardware,localization_valid,d1,invalid,
+1796295565.995,194.137,hardware,localization_valid,d1,valid,
+1796295565.995,194.137,hardware,localization_valid,d2,valid,
+1796295566.015,194.157,hardware,collision_level,d1-d2,CRITICAL,distance=0.3335100556259165
+1796295582.695,210.837,hardware,localization_phase,swarm,TRACKING,"d3: measurement outside the arena, rejected ( x -1.57 y -0.28 z +0.07 )"
+1796295582.696,210.837,hardware,localization_valid,d3,valid,
+1796295582.715,210.857,hardware,collision_level,swarm,CRITICAL,
+1796295582.715,210.857,hardware,collision_level,d1-d3,SAFE,distance=1.3306040530723129
+1796295582.715,210.857,hardware,collision_level,d2-d3,SAFE,distance=1.2314769634988572
+1796295582.818,210.960,hardware,localization_phase,swarm,DEGRADED,"d3: measurement outside the arena, rejected ( x -1.57 y -0.28 z +0.07 )"
+1796295582.905,211.047,hardware,localization_phase,swarm,LOST,d3: marker not detected
+1796295582.915,211.057,hardware,collision_level,swarm,UNKNOWN,
+1796295582.915,211.057,hardware,collision_level,d1-d3,UNKNOWN,distance=None
+1796295582.915,211.057,hardware,collision_level,d2-d3,UNKNOWN,distance=None
+1796295582.945,211.087,hardware,localization_valid,d3,invalid,
+1796295855.411,483.553,hardware,localization_valid,d1,invalid,
+1796295855.411,483.553,hardware,localization_valid,d2,invalid,
+1796295855.457,483.599,hardware,localization_valid,d1,valid,
+1796295855.457,483.599,hardware,localization_valid,d2,valid,
+1796295859.182,487.324,hardware,localization_valid,d1,invalid,
+1796295859.182,487.324,hardware,localization_valid,d2,invalid,
+1796295859.206,487.347,hardware,localization_valid,d1,valid,
+1796295859.206,487.347,hardware,localization_valid,d2,valid,

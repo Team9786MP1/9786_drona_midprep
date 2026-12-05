@@ -1,0 +1,10 @@
+# Upstream mesh provenance for the four-drone Gazebo models
+# URL: https://github.com/NishanthARao/PlutoX-ROS-Joystick-Control
+# Upstream: master branch, original ROS Melodic / Gazebo 9 PlutoX simulation
+# Git blob SHA1 (verified on download by scripts/fetch_plutox_meshes.sh)
+eef1c3ae2eb14729ac937231511f1c1e63f3396c body.dae
+1b293215b1f5d0afe13aedf935506de86bd69e5f cap.dae
+a1fea01e7e4a85e8f25dc962eef3ebbfdf6d8aeb motors.dae
+88788cd5d1ef7ed16326f3f2f1976ff882ea7004 guard.dae
+9bb8c462640ee56aeade5a577578748896f5867d prop.dae
+9bb8c462640ee56aeade5a577578748896f5867d prop1.dae

@@ -1,0 +1,19 @@
+drone,phase,samples,rms_err_xy_m,max_err_xy_m,rms_err_z_m,max_err_z_m,mean_speed_mps
+d1,emergency_landing,9,0.173,0.185,0.137,0.164,0.183
+d1,formation,80,0.130,0.223,0.103,0.208,0.209
+d1,idle,1,0.000,0.000,0.000,0.000,0.002
+d1,stabilize,60,0.157,0.201,0.087,0.133,0.265
+d1,takeoff,119,0.142,0.255,0.209,0.437,0.146
+d2,emergency_landing,9,0.227,0.264,0.115,0.118,0.136
+d2,formation,80,0.167,0.301,0.094,0.150,0.258
+d2,idle,1,0.000,0.000,0.000,0.000,0.001
+d2,stabilize,60,0.094,0.145,0.139,0.213,0.129
+d2,takeoff,116,0.125,0.233,0.270,0.519,0.185
+d3,emergency_landing,9,0.158,0.222,0.024,0.033,0.353
+d3,formation,80,0.113,0.213,0.071,0.133,0.183
+d3,idle,1,0.000,0.000,0.000,0.000,0.010
+d3,stabilize,60,0.108,0.187,0.059,0.100,0.198
+d3,takeoff,119,0.216,0.447,0.183,0.366,0.204
+d1-d2,closest separation,,0.332,,,,
+d1-d3,closest separation,,1.122,,,,
+d2-d3,closest separation,,0.297,,,,

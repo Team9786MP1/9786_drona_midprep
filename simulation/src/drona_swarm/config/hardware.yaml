@@ -1,0 +1,236 @@
+# Hardware configuration for the Pluto swarm (read by launch/hardware.launch.py).
+#
+# This is NOT a ROS parameter file: the launch file reads it and hands each
+# section to the node named in the comment. Values marked "EDIT" must be set
+# for the arena you fly in. Values marked "TUNE" are starting points taken from
+# the MagisV2 3.2.2 source or from simulation; none has been flown yet.
+
+# central: pluto_bridge + controller + safety fly every drone from one place.
+# hybrid:  one drone_agent per drone (see docs/HYBRID.md and the agent section below).
+# The launch option architecture:= overrides this line.
+architecture: central
+
+# One entry per drone, in the order d1, d2, d3, d4. The number of entries sets
+# the swarm size (the problem statement flies four).
+drones:
+  - ip: 192.168.4.1        # EDIT: IP address Drona gives you for d1
+    port: 23
+    marker_id: 0           # EDIT: ArUco id fixed on d1
+    arm_yaw_deg: 0.0       # EDIT: nose direction at take-off, degrees anticlockwise from map +X
+  - ip: 192.168.4.2
+    port: 23
+    marker_id: 1
+    arm_yaw_deg: 0.0
+  - ip: 192.168.4.3
+    port: 23
+    marker_id: 2
+    arm_yaw_deg: 0.0
+  - ip: 192.168.4.4
+    port: 23
+    marker_id: 3
+    arm_yaw_deg: 0.0
+
+# ---------------------------------------------------------------- pluto_bridge
+bridge:
+  arm_yaw_source: vision   # 'vision' takes each heading from its ArUco tag at take-off (check the arrow in the
+                           # debug image points to the nose first); 'config' uses arm_yaw_deg above
+  # Horizontal velocity loop: velocity error -> tilt.
+  kv_xy: 2.0               # TUNE [1/s]   tilt acceleration per m/s of velocity error
+  ki_xy: 0.6               # TUNE [1/s^2] removes steady drift caused by trim error
+  hold_kp: 1.0             # position hold used during a safety HOLD and an emergency landing
+  hold_max_speed: 0.30
+  max_tilt_deg: 8.0        # TUNE hard limit on commanded tilt
+  max_integral_tilt_deg: 4.0
+  tilt_slew_deg_per_s: 60.0
+  stick_limit: 150         # roll/pitch never leave 1500 +- this
+  # Firmware stick curve (MagisV2 defaults: config.cpp, rc_curves.cpp, pid.cpp).
+  rc_rate: 90
+  rc_expo: 65
+  max_angle_decideg: 200
+  # Altitude hold: throttle stick = 1500 + 400 * climb rate [m/s], dead band +-40.
+  throttle_per_mps: 400.0
+  throttle_deadband: 40
+  max_z_speed: 0.38
+  climb_quantum_m: 0.02    # altitude step used to deliver rates below 0.10 m/s
+  # Mode channels in Rx_ESP mode (RxConfig.cpp).
+  aux1: 1500               # 1300..1700 = head-free
+  aux2: 1000               # 1450..1550 would switch Developer Mode on
+  aux3: 1500               # 1300..2100 = altitude hold
+  aux4_armed: 1500
+  aux4_disarmed: 1200
+  idle_throttle: 1300
+  # Set true ONLY if the drones run the PlutoPilot.cpp heartbeat watchdog.
+  dev_watchdog: false
+  # Timeouts [s].
+  command_timeout: 0.35    # safe command / safety status older than this -> emergency landing
+  estimate_timeout: 0.25
+  telemetry_timeout: 1.0   # telemetry numbers frozen this long -> link lost
+  max_ground_tilt_deg: 12.0
+  min_battery_v: 0.0       # 0 disables the check: plutonode decodes MagisV2 battery data wrongly
+  # Take-off and landing sequence [s], [m].
+  takeoff_settle_sec: 2.5  # TUNE firmware take-off runs alone for this long
+  takeoff_xy_delay_sec: 0.6 # horizontal control starts this long after the take-off command
+  takeoff_min_climb: 0.10   # a drone lower than this after takeoff_settle_sec aborts the flight for all
+  touchdown_height: 0.20   # below this in the landing phase the firmware land command is sent
+  touchdown_level_height: 0.10
+  land_complete_sec: 3.0   # after the firmware land command, before the disarm that prevents a re-arm
+  emergency_land_sec: 10.0 # same, for an emergency landing from full height
+  # Feeds the existing dashboard cards with the camera estimate (there is no
+  # ground truth on hardware, so its "error against truth" panel reads zero).
+  publish_dashboard_odom: true
+
+# ------------------------------------------------------------------ drone_agent
+# Used only with architecture: hybrid. Each agent also takes the bridge values
+# above (stick curve, gains, take-off and landing), the controller gains and the
+# collision limits below.
+agent:
+  peer_rate_hz: 25.0         # PeerState rate, every agent to every other agent
+  peer_timeout: 0.5          # s without a PeerState: that agent is lost
+  coordinator_timeout: 1.0   # s without a plan heartbeat: coordinator (mission node) lost
+  on_coordinator_loss: continue   # continue | hold | land
+  coordinator_grace: 15.0    # s the swarm keeps flying the plan without the coordinator, then lands
+  on_peer_loss: land         # land | hold | continue: what the others do when one agent or drone is lost
+  hold_timeout: 20.0         # s a swarm HOLD lasts before the swarm lands
+  plan_accept_sec: 2.0       # a FLY plan older than this is not started
+  takeoff_check_sec: 4.0     # every drone must be flying this long after take-off
+  recovery_speed: 0.22       # m/s away from a drone closer than collision.critical_distance
+  column_margin: 0.30        # m kept clear above a lost drone's last height
+  repulsion_gain: 0.05       # m/s scale of the push-away term (Tolstaya et al. 2019, eq. 9)
+  repulsion_range: 0.55      # m; zero beyond this (planned spacing is 0.59 m or more)
+  clock_lag_ok: 0.10         # m: the shared plan clock runs at full speed up to this lag
+  clock_lag_bad: 0.30        # m: and at clock_min_rate from this lag
+  clock_min_rate: 0.5
+  clock_gain: 1.0            # 1/s pull of each agent's clock towards the others' average
+
+# ---------------------------------------------------------- positioning_adapter
+# One overhead Lenovo FHD WC and one ArUco tag on each drone (tag id = drone).
+# Airlink arena: 3 x 3 m floor, 3.05 m high, camera fixed overhead.
+# Every position below is in the swarm's centred map frame: origin in the
+# middle of the arena, the same frame as mission.xy_limit and the launch pads.
+# Rehearse this file in Gazebo with:
+#   ros2 launch drona_swarm indoor_rgbd.launch.py vision_mode:=aruco
+positioning:
+  mode: aruco              # 'aruco', 'whycon' (same camera, WhyCon rings, drones identified on their pads;
+                           # needs bridge.arm_yaw_source: config) or 'rgbd_relay' (RGB-D camera + colour caps)
+
+  # --- camera ---
+  capture_source: '0'      # EDIT: device index or /dev/videoN; '' = read image_topic instead
+  capture_width: 1280      # must be the resolution camera_matrix was calibrated at
+  capture_height: 720
+  capture_fps: 30.0
+  capture_fourcc: MJPG     # set before the size; without it a USB webcam such as the Lenovo FHD WC gives about 10 fps at 720p
+  capture_autofocus: false # autofocus shifts the calibration in flight
+  capture_focus: 0         # 0 = far; calibrate with the same value
+  capture_exposure: 0      # TUNE: 0 = automatic; > 0 = fixed, units of 0.1 ms (shorter = less blur)
+  assumed_latency_s: 0.08  # TUNE: camera delay; measure it by filming a blinking LED
+  image_topic: /camera/image_raw            # used only when capture_source is ''
+  camera_info_topic: /camera/camera_info
+
+  # --- calibration ---
+  # Intrinsics, row-major 3x3, from a checkerboard at the capture resolution
+  # with autofocus off (vision_localization.calibration.calibrate_intrinsics_from_images).
+  # The numbers below are a generic 70-degree webcam lens at 1280x720: a placeholder only.
+  camera_matrix: [907.0, 0.0, 640.0,  0.0, 907.0, 360.0,  0.0, 0.0, 1.0]   # EDIT
+  distortion: [0.0, 0.0, 0.0, 0.0, 0.0]                                    # EDIT
+  camera_resolution: [1280, 720]   # frames of any other size are refused
+  # Camera pose, P_map = R * P_camera + T (same convention as vision_localization).
+  # Below: looking straight down from 3.0 m, long side of the image along map X
+  # (the line of pads). Ignored when floor markers are listed.
+  camera_R: [1.0, 0.0, 0.0,  0.0, -1.0, 0.0,  0.0, 0.0, -1.0]   # EDIT
+  camera_T: [0.0, 0.0, 3.0]                                     # EDIT: lens position; the arena ceiling is at 3.05 m
+  # Preferred: solve the pose at start-up from four or more ArUco tags lying on
+  # the floor at measured map positions (not in one line).
+  floor_marker_ids: [-1]   # EDIT e.g. [10, 11, 12, 13]; [-1] disables
+  floor_marker_xyz: [0.0]  # EDIT x, y, z of each floor tag centre, same order
+  calibration_frames: 20
+  max_reprojection_px: 4.0
+
+  # --- tags on the drones ---
+  aruco_dictionary: DICT_4X4_50   # EDIT if Drona's tags use another family
+  marker_size_m: 0.08             # EDIT: MEASURED side of the printed black square
+  marker_height_m: 0.03           # EDIT: tag centre above the drone body origin; a drone on the floor must read slightly above z = 0
+  marker_yaw_offset_deg: 90.0     # EDIT: 90 = the tag's top edge faces the nose; 0 = its right edge faces the nose
+  min_marker_px: 22.0             # warn when a tag on the pads is smaller than this in the image
+  image_gamma: 2.2                # cameras deliver gamma-encoded video; needed to place tag edges exactly
+
+  # --- WhyCon rings (mode: whycon) ---
+  # Print with: python3 -m vision_localization.whycon --make-marker ring.svg (set the size there too).
+  # Height comes from the ring's apparent size, so measure the printed ring with a ruler.
+  whycon_outer_m: 0.10            # EDIT: MEASURED outer diameter of the black ring
+  whycon_inner_m: 0.041           # EDIT: MEASURED diameter of the white centre
+  whycon_min_outer_px: 14.0       # smallest ring accepted in the image
+  pad_gate_m: 0.20                # a ring this close to a free launch pad identifies that drone
+  track_gate_m: 0.25              # a ring this close to a track belongs to it; keep below half the critical distance
+
+  # --- camera coverage check ---
+  # The area the flight uses must be inside the image at the pads and at the top
+  # of the flight, or a drone leaves the picture, tracking is lost and the swarm
+  # makes an emergency landing. A 16:9 camera sees a rectangle, so X and Y differ.
+  envelope_x: 1.14         # EDIT half-width used along X [m]: outermost pad (1.08) + margin; 0 = mission.xy_limit
+  envelope_y: 0.64         # EDIT half-width used along Y [m]: ring radius (0.58) + margin;   0 = mission.xy_limit
+  envelope_z_max: 1.10     # EDIT highest drone in the flight [m]: altitude + 0.30 (line-to-ring stagger) + margin
+  coverage_policy: block   # 'block': no drone is valid if the area does not fit; 'warn'; 'off'
+
+  arena_x: [-1.5, 1.5]            # the 3 x 3 m arena: measurements outside are rejected
+  arena_y: [-1.5, 1.5]
+  arena_z: [-0.1, 3.05]
+  # Tracking filter. Tag height is noisier than its image position.
+  sigma_accel_xy: 1.5
+  sigma_accel_z: 0.8
+  sigma_meas_xy: 0.015     # TUNE from the spread of a hovering drone in the flight log
+  sigma_meas_z: 0.05       # TUNE
+  ok_timeout_s: 0.15       # a USB webcam frame is already about 0.1 s old when it arrives
+  lost_timeout_s: 0.25     # a drone not seen for this long is reported invalid
+  # rgbd_relay mode only.
+  depth_topic: /camera/depth/image_raw
+  optical_frame: overhead_rgbd_optical_frame
+  relay_camera_pose: [0.0, 0.0, 5.15, 0.7071068, -0.7071068, 0.0, 0.0]   # x y z qx qy qz qw, map -> optical frame
+  vision_config: ''        # empty = config/vision_localization_indoor.yaml
+  marker_height: 0.1405
+  pixel_min_area: 8.0
+
+# ------------------------------------------- existing nodes, hardware settings
+controller:                # swarm_controller (same values as the simulation)
+  kp_xy: 1.2
+  kd_xy: 0.4
+  kp_z: 1.0
+  kd_z: 0.30
+  max_xy_speed: 0.60       # lower these two for first flights
+  max_z_speed: 0.38
+  max_acceleration: 0.70
+
+mission:                   # swarm_mission
+  initial_mission: line
+  spacing_scale: 0.9       # pads and line slots 0.72 m apart (pads at x = -1.08, -0.36, 0.36, 1.08, y = 0).
+                           # 0.8 gave 0.64 m, under the 0.65 m safe distance: the collision status stayed ADVISORY.
+  # The next two are sized for ONE webcam with the placeholder lens looking down from 3.0 m, which sees only
+  # +-0.65 m across its short side at flight height. The simulation values
+  # (altitude 1.10, circle_radius -1 = 0.76 m ring) would need the camera 3.9 m
+  # up, higher than the 3.05 m arena.
+  # Check any change with:  ros2 run drona_swarm camera_coverage
+  altitude: 0.75           # EDIT (was 0.90): lower, so the camera sees the wider line and ring
+  circle_radius: 0.58      # EDIT ring radius [m] (was 0.50): neighbours 0.82 m apart; -1 = default for the swarm size
+  wave_amplitude: 0.10
+  wave_period: 7.0         # s per wave (was 10)
+  # With these values the closest predicted approach of any pair over the whole
+  # Task 1 -> Task 2 flight is 0.69 m (in the line-to-ring move), above the
+  # 0.65 m safe distance, so the collision status stays SAFE.
+  xy_limit: 1.26           # safety limit, a square: 24 cm inside the 3 x 3 m arena
+  z_limit: 3.048           # the 3.05 m arena height
+
+collision:                 # collision_monitor and swarm_safety
+  critical_distance: 0.50
+  warning_distance: 0.56
+  safe_distance: 0.65
+  prediction_horizon: 0.65
+
+# ---------------------------------------------------------------- flight_logger
+logger:
+  enabled: true
+  log_dir: ~/drona_logs
+  rate_hz: 20.0
+
+dashboard:
+  enabled: true
+  port: 8080
+  image_topics: [/vision/debug/image]

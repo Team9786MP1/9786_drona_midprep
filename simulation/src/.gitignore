@@ -1,0 +1,6 @@
+# colcon must be run in the repository root, not here
+build/
+install/
+log/
+__pycache__/
+*.pyc

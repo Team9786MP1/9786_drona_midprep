@@ -1,0 +1,80 @@
+Run hardware_20261204T122502_87121d3f28a6
+take-off 97.8  landing 132.881  landed 134.54
+
+Settings
+  drones   d1=tag0@192.168.137.211  d2=tag1@192.168.137.50
+  mission  alt 0.8 radius 0.43 wave 0.0 spacing 0.8 mirror_x False xy_limit 1.25 z_limit 1.25
+  bridge   hold 0.4 s / 0.06 m  grace 1.0  telemetry 1.0  kv 2.0 ki 0.6 tilt 6.0
+  tags     size 0.1 height 0.074 yaw_offset 90.0  arena x [-1.25, 1.25] y [-0.75, 0.75]  land_distance 0.35
+
+Timeline ( key events, take-off -5 s to touchdown +2 s )
+     97.170  mission_phase  swarm  takeoff              awaiting valid vision
+     97.174  safety_mode    swarm  FLIGHT               nominal
+     97.180  bridge_state   d1     ARMING               
+     97.180  bridge_state   d2     ARMING               
+     97.800  bridge_state   d1     TAKEOFF              
+     97.800  bridge_state   d2     TAKEOFF              
+     98.933  safety_mode    swarm  HOLD                 stale or invalid localization
+     99.052  safety_mode    swarm  FLIGHT               nominal
+    102.823  bridge_state   d1     FLIGHT               
+    102.823  bridge_state   d2     FLIGHT               
+    103.152  mission_phase  swarm  stabilize            nominal
+    104.152  mission_phase  swarm  formation            nominal
+    107.152  mission_phase  swarm  circle_wave          nominal
+    109.654  safety_mode    swarm  HOLD                 stale or invalid localization
+    110.073  safety_mode    swarm  FLIGHT               nominal
+    110.293  safety_mode    swarm  HOLD                 stale or invalid localization
+    110.452  safety_mode    swarm  FLIGHT               nominal
+    112.733  safety_mode    swarm  HOLD                 stale or invalid localization
+    112.853  safety_mode    swarm  FLIGHT               nominal
+    113.093  safety_mode    swarm  RECOVERY_XY          d1: rectangular arena boundary or predicted boundary violation: steering back toward targe
+    113.352  safety_mode    swarm  FLIGHT               nominal
+    113.533  safety_mode    swarm  RECOVERY_XY          d1: rectangular arena boundary or predicted boundary violation: steering back toward targe
+    113.594  safety_mode    swarm  FLIGHT               nominal
+    115.553  safety_mode    swarm  RECOVERY_XY          d2: rectangular arena boundary or predicted boundary violation: steering back toward targe
+    115.613  safety_mode    swarm  FLIGHT               nominal
+    115.914  safety_mode    swarm  RECOVERY_XY          d1: rectangular arena boundary or predicted boundary violation: steering back toward targe
+    115.974  safety_mode    swarm  FLIGHT               nominal
+    125.353  safety_mode    swarm  RECOVERY_XY          d1: rectangular arena boundary or predicted boundary violation: steering back toward targe
+    125.494  safety_mode    swarm  FLIGHT               nominal
+    125.553  safety_mode    swarm  RECOVERY_XY          d2: rectangular arena boundary or predicted boundary violation: steering back toward targe
+    125.873  safety_mode    swarm  FLIGHT               nominal
+    126.093  safety_mode    swarm  RECOVERY_XY          d2: rectangular arena boundary or predicted boundary violation: steering back toward targe
+    126.213  safety_mode    swarm  FLIGHT               nominal
+    128.953  safety_mode    swarm  HOLD                 stale or invalid localization
+    129.093  safety_mode    swarm  FLIGHT               nominal
+    129.333  safety_mode    swarm  HOLD                 stale or invalid localization
+    129.573  safety_mode    swarm  FLIGHT               nominal
+    131.873  safety_mode    swarm  HOLD                 stale or invalid localization
+    132.873  safety_mode    swarm  TRACKING_LOSS_LAND   vision lost: latched independent IMU/barometer landing requested
+    132.879  onboard_mode   swarm  ONBOARD_LANDING      vision invalid or stale
+    132.881  emergency      swarm  EMERGENCY LANDING    vision invalid or stale
+    132.881  bridge_state   d1     LANDING              
+    132.881  bridge_state   d2     LANDING              
+    132.900  mission_phase  swarm  emergency_landing    latched onboard landing; restart nodes only after checking touchdown
+    134.540  onboard_mode   swarm  ONBOARD_LANDED       disarmed state confirmed; restart nodes for next run
+    134.540  bridge_state   d1     LANDED               
+    134.540  drone_link     d1     lost                 
+    134.540  bridge_state   d2     LANDED               
+    134.540  drone_link     d2     lost                 
+  tracking interruptions in that window: d1 x22, d2 x1, nominal x1
+
+Landing reason: vision invalid or stale
+
+Per drone
+  d1
+    position  take-off +0.44 +0.03  ->  landing start +0.52 -0.06  ->  touchdown +0.22 +0.74
+    drift under control 0.12 m;  drift while landing 0.86 m
+    tag detected: 30 s before take-off 95 %, during flight 93 %
+    battery 4.29 -> 4.07 V
+    highest 1.06 m
+  d2
+    position  take-off -0.42 +0.06  ->  landing start -0.49 -0.15  ->  touchdown -0.92 -0.10
+    drift under control 0.22 m;  drift while landing 0.43 m
+    tag detected: 30 s before take-off 100 %, during flight 100 %
+    battery 4.27 -> 4.08 V
+    highest 1.06 m
+
+Closest separation during flight: 0.51 m
+
+Camera frame gaps over 0.25 s: none

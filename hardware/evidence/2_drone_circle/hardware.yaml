@@ -1,0 +1,177 @@
+readiness:
+  calibration_verified: true
+  calibration_id: calibrated_lenovo
+  firmware_verified: true
+  axis_signs_verified: true
+  failsafe_verified: true
+arena:
+  size_x_m: 3.0
+  size_y_m: 3.0
+  camera_height_m: 3.22
+  camera_mounts: 1
+  vehicle_margin_m: 0.16
+drones:
+- ip: 192.168.137.211
+  port: 23
+  marker_id: 0
+  arm_yaw_deg: 0.0
+- ip: 192.168.137.50
+  port: 23
+  marker_id: 1
+  arm_yaw_deg: 0.0
+bridge:
+  firmware_profile: local_v391
+  expected_fc_version: 3.9.1
+  command_payload_bytes: 2
+  kv_xy: 2.0
+  ki_xy: 0.6
+  arm_yaw_source: vision
+  max_tilt_deg: 6.0
+  max_integral_tilt_deg: 2.0
+  tilt_slew_deg_per_s: 30.0
+  stick_limit: 150
+  rc_rate: 90
+  rc_expo: 65
+  rc_deadband: 0
+  angle_scale: 2.0
+  max_angle_decideg: 200
+  roll_sign: 1.0
+  pitch_sign: 1.0
+  throttle_deadband: 40
+  max_climb_mps: 0.3
+  max_descent_mps: 0.25
+  aux1: 1500
+  aux2: 1000
+  aux3: 1500
+  aux4_armed: 1500
+  min_confidence: 0.3
+  min_battery_v: 3.7
+  ground_body_z_m: 0.0
+  takeoff_settle_sec: 5.0
+  max_flight_sec: 60.0
+  landing_observe_sec: 35.0
+  takeoff_xy_hold: true
+  takeoff_xy_hold_after_s: 0.4
+  takeoff_xy_hold_min_height_m: 0.06
+  telemetry_max_age_s: 1.0
+  flight_vision_grace_s: 1.0
+positioning:
+  mode: aruco
+  image_topic: /camera/image_raw
+  camera_info_topic: /camera/camera_info
+  capture_source: ''
+  capture_width: 1280
+  capture_height: 720
+  capture_fps: 30.0
+  camera_resolution:
+  - 1280
+  - 720
+  image_gamma: 2.2
+  camera_matrix:
+  - 738.5799473020887
+  - 0.0
+  - 651.1583961191153
+  - 0.0
+  - 738.4994387539366
+  - 359.44190862139715
+  - 0.0
+  - 0.0
+  - 1.0
+  distortion:
+  - 0.06638944938076116
+  - -0.21466600269714542
+  - -0.0007884635596070465
+  - 0.004173960211024015
+  - 0.1506179617542356
+  camera_R:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - -1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - -1.0
+  camera_T:
+  - 0.0
+  - 0.0
+  - 3.22
+  floor_marker_ids:
+  - 11
+  - 10
+  - 13
+  - 12
+  floor_marker_xyz:
+  - -1.5
+  - -1.5
+  - 0.0
+  - 1.5
+  - -1.5
+  - 0.0
+  - 1.5
+  - 1.5
+  - 0.0
+  - -1.5
+  - 1.5
+  - 0.0
+  calibration_frames: 20
+  max_reprojection_px: 7.0
+  aruco_dictionary: DICT_4X4_50
+  marker_size_m: 0.1
+  marker_height_m: 0.074
+  marker_yaw_offset_deg: 90.0
+  min_marker_px: 18.0
+  coverage_policy: block
+  envelope_x: 1.2
+  envelope_y: 0.7
+  envelope_z_max: 1.05
+  arena_x:
+  - -1.25
+  - 1.25
+  arena_y:
+  - -0.75
+  - 0.75
+  arena_z:
+  - -0.1
+  - 1.25
+  sigma_accel_xy: 1.5
+  sigma_accel_z: 0.8
+  sigma_meas_xy: 0.015
+  sigma_meas_z: 0.05
+  lost_timeout_s: 0.35
+  max_stamp_age_s: 0.35
+  max_prediction_s: 0.35
+  ok_timeout_s: 0.25
+controller:
+  kp_xy: 1.2
+  kd_xy: 0.4
+  kp_z: 1.0
+  kd_z: 0.3
+  max_xy_speed: 0.3
+  max_z_speed: 0.3
+  max_acceleration: 0.4
+mission:
+  initial_mission: circle
+  altitude: 0.8
+  spacing_scale: 0.8
+  circle_radius: 0.43
+  xy_limit: 1.25
+  z_limit: 1.25
+  wave_amplitude: 0.0
+  transfer_stagger_m: 0.0
+  wave_period: 10.0
+  line_wave_sec: 20.0
+  mirror_x: false
+  settle_sec: 1.0
+  transition_sec: 3.0
+  circle_omega: 0.3
+collision:
+  critical_distance: 0.35
+  warning_distance: 0.35
+  safe_distance: 0.65
+  prediction_horizon: 0.65
+logger:
+  rate_hz: 20.0
+dashboard:
+  port: 8080

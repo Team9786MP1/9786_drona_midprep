@@ -1,0 +1,23 @@
+{
+  "settings": {
+    "source": "direct OpenCV ( scripts/direct_camera.py )",
+    "backend": "any",
+    "width": 1280,
+    "height": 720,
+    "frameRate": 30.0,
+    "fourcc": "\u0016\u0000\u0000\u0000",
+    "autoExposure": 0.0,
+    "exposure": -6.0,
+    "gain": 0.0,
+    "inflight": 2,
+    "jpegQuality": 85,
+    "colour": false
+  },
+  "notes": [],
+  "requested": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "exposureMs": 0.0
+  }
+}

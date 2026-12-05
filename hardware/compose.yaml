@@ -1,0 +1,14 @@
+services:
+  airlink:
+    build: .
+    image: swarm-airlink:2026-11-16
+    init: true
+    ports: ["8080:8080"]
+    environment:
+      AIRLINK_ENABLE_FLIGHT: "${AIRLINK_ENABLE_FLIGHT:-0}"
+      AIRLINK_LINKS: "${AIRLINK_LINKS:-0}"
+      ROS_DOMAIN_ID: "42"
+    volumes:
+      - ./config:/config:ro
+      - ./results:/data
+    stop_grace_period: 40s

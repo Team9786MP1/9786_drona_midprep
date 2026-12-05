@@ -1,0 +1,50 @@
+# Camera rehearsal settings for 2, 3 and 5 to 10 drones in Gazebo ( vision_mode:=aruco or whycon ).
+#
+# indoor_rgbd.launch.py reads config/hardware.yaml for 4 drones, the hardware rehearsal. That file
+# describes the 4-drone flight the real camera covers: a 0.58 m ring and a camera view of
+# +-1.14 m x +-0.64 m. Other swarm sizes need other geometry: 10 drones on a 0.58 m ring would be
+# 0.36 m apart ( under the 0.5 m critical distance, so the mission node refuses to start ), and
+# their line and ring reach +-1.2 m. For any count other than 4 the launch reads this file instead
+# ( unless hardware_config:= names one ), which covers the whole arena:
+#   * the simulated Lenovo FHD WC ( 1280 x 720, same placeholder 70-degree lens ) hangs 5.35 m up and sees the full +-1.26 m square
+#     up to 1.45 m high;
+#   * ArUco tags are 200 mm and WhyCon rings 200 mm, so a marker on a launch pad is still about
+#     35 px wide ( smaller tags were missed on the pads in tests at this height );
+#   * the ring radius and pad spacing are the defaults for the swarm size.
+# Detection and tracking are the same positioning_adapter code as for 4 drones.
+
+# One entry per drone slot, d1 first; the first N are used. Ids 0 to 3 are left out: the room's
+# floor markings carry ArUco tags 0 to 3 in the arena corners, which this higher camera sees.
+drones:
+  - marker_id: 4       # d1
+  - marker_id: 5       # d2
+  - marker_id: 6       # d3
+  - marker_id: 7       # d4
+  - marker_id: 8       # d5
+  - marker_id: 9       # d6
+  - marker_id: 14      # d7
+  - marker_id: 15      # d8
+  - marker_id: 16      # d9
+  - marker_id: 17      # d10
+
+positioning:
+  aruco_dictionary: DICT_4X4_50
+  marker_size_m: 0.20               # black square side of each drone tag
+  marker_height_m: 0.141            # tag height above the drone origin in the Gazebo model ( camera not lifted )
+  whycon_outer_m: 0.20              # WhyCon ring: outer diameter
+  whycon_inner_m: 0.082             # WhyCon ring: white centre ( same ratio as hardware.yaml )
+  camera_resolution: [1280, 720]
+  camera_matrix: [907.0, 0.0, 640.0, 0.0, 907.0, 360.0, 0.0, 0.0, 1.0]
+  camera_R: [1.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, -1.0]
+  camera_T: [0.0, 0.0, 5.35]
+  envelope_x: 1.26
+  envelope_y: 1.26
+  envelope_z_max: 1.45              # altitude 1.10 + 0.25 m line-to-ring stagger + margin
+  coverage_policy: block
+  min_marker_px: 30.0
+
+mission:
+  altitude: 1.10
+  spacing_scale: 1.0
+  circle_radius: -1.0               # the default ring for the swarm size ( 0.95 m, 1.10 m for 10 )
+  xy_limit: 1.26

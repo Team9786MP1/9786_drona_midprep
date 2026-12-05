@@ -1,0 +1,6 @@
+# Everything in this repo runs inside a Linux container: keep LF line endings on every checkout,
+# including Windows ( core.autocrlf would otherwise turn scripts/*.sh into CRLF and break bash ).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary

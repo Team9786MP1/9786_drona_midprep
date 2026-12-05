@@ -1,0 +1,19 @@
+# Keep build products, logs, archives and git history out of the image.
+# The patterns also drop the build/, install/ and log/ folders that Drona's
+# pluto_ros2_package repository carries.
+**/build
+**/install
+**/log
+**/__pycache__
+**/*.pyc
+.git
+*.zip
+*.tar
+*.tar.gz
+# Leftovers that must not be built twice or shipped.
+hardware_bridge
+readme_previous
+docker
+.swarm_update_backup_*
+src_backup_*
+backups

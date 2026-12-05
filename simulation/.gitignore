@@ -1,0 +1,22 @@
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated plots, logs, and test outputs
+output/
+*.log
+*.csv
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+*.swp

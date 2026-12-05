@@ -1,0 +1,489 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="drone_3">
+    <pose>0 0 0 0 0 0</pose>
+    <static>false</static>
+    <self_collide>false</self_collide>
+    <link name="base_link">
+      <inertial>
+        <mass>0.22799999999999998</mass>
+        <inertia>
+          <ixx>0.0028</ixx>
+          <iyy>0.0028</iyy>
+          <izz>0.0048</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="plutox_body_mesh">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://plutox_visual/meshes/body.dae</uri>
+            <scale>0.02565217 0.02565217 0.02565217</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="plutox_cap_mesh">
+        <pose>0 -0.02052174 0.06926087 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://plutox_visual/meshes/cap.dae</uri>
+            <scale>0.02257391 0.02257391 0.02257391</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="plutox_motor_mesh_0">
+        <pose>0.11800000 0.11800000 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://plutox_visual/meshes/motors.dae</uri>
+            <scale>0.02565217 0.02565217 0.02565217</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="plutox_guard_mesh_0">
+        <pose>0.06797826 0.06797826 0.07695652 0 -1.57079633 -0.78539816</pose>
+        <geometry>
+          <mesh>
+            <uri>model://plutox_visual/meshes/guard.dae</uri>
+            <scale>0.07695652 0.07695652 0.07695652</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="plutox_motor_mesh_1">
+        <pose>-0.11800000 -0.11800000 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://plutox_visual/meshes/motors.dae</uri>
+            <scale>0.02565217 0.02565217 0.02565217</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="plutox_guard_mesh_1">
+        <pose>-0.16802174 -0.06797826 0.07695652 0 -1.57079633 -2.35619449</pose>
+        <geometry>
+          <mesh>
+            <uri>model://plutox_visual/meshes/guard.dae</uri>
+            <scale>0.07695652 0.07695652 0.07695652</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="plutox_motor_mesh_2">
+        <pose>0.11800000 -0.11800000 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://plutox_visual/meshes/motors.dae</uri>
+            <scale>0.02565217 0.02565217 0.02565217</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="plutox_guard_mesh_2">
+        <pose>0.16802174 -0.16802174 0.07695652 0 -1.57079633 0.78539816</pose>
+        <geometry>
+          <mesh>
+            <uri>model://plutox_visual/meshes/guard.dae</uri>
+            <scale>0.07695652 0.07695652 0.07695652</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="plutox_motor_mesh_3">
+        <pose>-0.11800000 0.11800000 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://plutox_visual/meshes/motors.dae</uri>
+            <scale>0.02565217 0.02565217 0.02565217</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="plutox_guard_mesh_3">
+        <pose>-0.06797826 0.16802174 0.07695652 0 -1.57079633 2.35619449</pose>
+        <geometry>
+          <mesh>
+            <uri>model://plutox_visual/meshes/guard.dae</uri>
+            <scale>0.07695652 0.07695652 0.07695652</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="plutox_id_3">
+        <pose>0 0 0.136 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.075</radius>
+            <length>0.009</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.070 0.220 1.000 1.000</ambient>
+          <diffuse>0.070 0.220 1.000 1.000</diffuse>
+          <specular>0.12 0.12 0.12 1</specular>
+        </material>
+      </visual>
+      <collision name="guard_collision_0">
+        <pose>0.118000 0.118000 .034 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.072</radius>
+            <length>0.014</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="guard_collision_1">
+        <pose>-0.118000 -0.118000 .034 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.072</radius>
+            <length>0.014</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="guard_collision_2">
+        <pose>0.118000 -0.118000 .034 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.072</radius>
+            <length>0.014</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="guard_collision_3">
+        <pose>-0.118000 0.118000 .034 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.072</radius>
+            <length>0.014</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="body_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.068</radius>
+            <length>0.046</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="arm_0">
+        <pose>0.059000 0.059000 0 0 0 0.785398163</pose>
+        <geometry>
+          <box>
+            <size>0.166877 0.016 0.014</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.200 0.220 0.250 1.000</ambient>
+          <diffuse>0.200 0.220 0.250 1.000</diffuse>
+          <specular>0.12 0.12 0.12 1</specular>
+        </material>
+      </visual>
+      <visual name="arm_1">
+        <pose>-0.059000 -0.059000 0 0 0 -2.356194490</pose>
+        <geometry>
+          <box>
+            <size>0.166877 0.016 0.014</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.200 0.220 0.250 1.000</ambient>
+          <diffuse>0.200 0.220 0.250 1.000</diffuse>
+          <specular>0.12 0.12 0.12 1</specular>
+        </material>
+      </visual>
+      <visual name="arm_2">
+        <pose>0.059000 -0.059000 0 0 0 -0.785398163</pose>
+        <geometry>
+          <box>
+            <size>0.166877 0.016 0.014</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.200 0.220 0.250 1.000</ambient>
+          <diffuse>0.200 0.220 0.250 1.000</diffuse>
+          <specular>0.12 0.12 0.12 1</specular>
+        </material>
+      </visual>
+      <visual name="arm_3">
+        <pose>-0.059000 0.059000 0 0 0 2.356194490</pose>
+        <geometry>
+          <box>
+            <size>0.166877 0.016 0.014</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.200 0.220 0.250 1.000</ambient>
+          <diffuse>0.200 0.220 0.250 1.000</diffuse>
+          <specular>0.12 0.12 0.12 1</specular>
+        </material>
+      </visual>
+      <sensor name="imu" type="imu">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <topic>/drone_3/imu</topic>
+      </sensor>
+      <sensor name="air_pressure" type="air_pressure">
+        <always_on>true</always_on>
+        <update_rate>50</update_rate>
+        <topic>/drone_3/air_pressure</topic>
+        <air_pressure>
+          <reference_altitude>0</reference_altitude>
+          <pressure>
+            <noise type="gaussian">
+              <mean>0</mean>
+              <stddev>0.12</stddev>
+            </noise>
+          </pressure>
+        </air_pressure>
+      </sensor>
+    </link>
+    <link name="rotor_0">
+      <pose>0.118000 0.118000 0.024 0 0 0</pose>
+      <inertial>
+        <mass>0.003</mass>
+        <inertia>
+          <ixx>0.000020</ixx>
+          <iyy>0.000020</iyy>
+          <izz>0.000039</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="plutox_rotor_mesh">
+        <pose>0 0 0.06413043 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://plutox_visual/meshes/prop1.dae</uri>
+            <scale>0.05130435 0.05130435 0.05130435</scale>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="rotor_0_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_0</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+      </axis>
+    </joint>
+    <plugin name="gz::sim::systems::MulticopterMotorModel" filename="gz-sim-multicopter-motor-model-system">
+      <robotNamespace>drone_3</robotNamespace>
+      <jointName>rotor_0_joint</jointName>
+      <linkName>rotor_0</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>600.0</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <actuator_number>0</actuator_number>
+      <rotorDragCoefficient>8.06428e-5</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-6</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <link name="rotor_1">
+      <pose>-0.118000 -0.118000 0.024 0 0 0</pose>
+      <inertial>
+        <mass>0.003</mass>
+        <inertia>
+          <ixx>0.000020</ixx>
+          <iyy>0.000020</iyy>
+          <izz>0.000039</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="plutox_rotor_mesh">
+        <pose>0 0 0.06413043 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://plutox_visual/meshes/prop.dae</uri>
+            <scale>0.05130435 0.05130435 0.05130435</scale>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="rotor_1_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+      </axis>
+    </joint>
+    <plugin name="gz::sim::systems::MulticopterMotorModel" filename="gz-sim-multicopter-motor-model-system">
+      <robotNamespace>drone_3</robotNamespace>
+      <jointName>rotor_1_joint</jointName>
+      <linkName>rotor_1</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>600.0</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <actuator_number>1</actuator_number>
+      <rotorDragCoefficient>8.06428e-5</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-6</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <link name="rotor_2">
+      <pose>0.118000 -0.118000 0.024 0 0 0</pose>
+      <inertial>
+        <mass>0.003</mass>
+        <inertia>
+          <ixx>0.000020</ixx>
+          <iyy>0.000020</iyy>
+          <izz>0.000039</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="plutox_rotor_mesh">
+        <pose>0 0 0.06413043 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://plutox_visual/meshes/prop.dae</uri>
+            <scale>0.05130435 0.05130435 0.05130435</scale>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="rotor_2_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+      </axis>
+    </joint>
+    <plugin name="gz::sim::systems::MulticopterMotorModel" filename="gz-sim-multicopter-motor-model-system">
+      <robotNamespace>drone_3</robotNamespace>
+      <jointName>rotor_2_joint</jointName>
+      <linkName>rotor_2</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>600.0</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <actuator_number>2</actuator_number>
+      <rotorDragCoefficient>8.06428e-5</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-6</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <link name="rotor_3">
+      <pose>-0.118000 0.118000 0.024 0 0 0</pose>
+      <inertial>
+        <mass>0.003</mass>
+        <inertia>
+          <ixx>0.000020</ixx>
+          <iyy>0.000020</iyy>
+          <izz>0.000039</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="plutox_rotor_mesh">
+        <pose>0 0 0.06413043 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://plutox_visual/meshes/prop.dae</uri>
+            <scale>0.05130435 0.05130435 0.05130435</scale>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="rotor_3_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+      </axis>
+    </joint>
+    <plugin name="gz::sim::systems::MulticopterMotorModel" filename="gz-sim-multicopter-motor-model-system">
+      <robotNamespace>drone_3</robotNamespace>
+      <jointName>rotor_3_joint</jointName>
+      <linkName>rotor_3</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>600.0</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <actuator_number>3</actuator_number>
+      <rotorDragCoefficient>8.06428e-5</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-6</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin name="gz::sim::systems::MulticopterVelocityControl" filename="gz-sim-multicopter-control-system">
+      <robotNamespace>drone_3</robotNamespace>
+      <commandSubTopic>cmd_vel</commandSubTopic>
+      <enableSubTopic>enable</enableSubTopic>
+      <comLinkName>base_link</comLinkName>
+      <velocityGain>2.2 2.2 1.3</velocityGain>
+      <attitudeGain>2.0 2.0 0.15</attitudeGain>
+      <angularRateGain>0.4 0.52 0.18</angularRateGain>
+      <maximumLinearAcceleration>1.2 1.2 0.9</maximumLinearAcceleration>
+      <maximumLinearVelocity>0.7 0.7 0.45</maximumLinearVelocity>
+      <maximumAngularVelocity>1 1 1</maximumAngularVelocity>
+      <rotorConfiguration>
+        <rotor>
+          <jointName>rotor_0_joint</jointName>
+          <forceConstant>8.54858e-06</forceConstant>
+          <momentConstant>0.016</momentConstant>
+          <direction>1</direction>
+        </rotor>
+        <rotor>
+          <jointName>rotor_1_joint</jointName>
+          <forceConstant>8.54858e-06</forceConstant>
+          <momentConstant>0.016</momentConstant>
+          <direction>1</direction>
+        </rotor>
+        <rotor>
+          <jointName>rotor_2_joint</jointName>
+          <forceConstant>8.54858e-06</forceConstant>
+          <momentConstant>0.016</momentConstant>
+          <direction>-1</direction>
+        </rotor>
+        <rotor>
+          <jointName>rotor_3_joint</jointName>
+          <forceConstant>8.54858e-06</forceConstant>
+          <momentConstant>0.016</momentConstant>
+          <direction>-1</direction>
+        </rotor>
+      </rotorConfiguration>
+    </plugin>
+    <plugin name="gz::sim::systems::OdometryPublisher" filename="gz-sim-odometry-publisher-system">
+      <dimensions>3</dimensions>
+      <odom_frame>map</odom_frame>
+      <robot_base_frame>drone_3/base_link</robot_base_frame>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <odom_topic>/model/drone_3/odometry</odom_topic>
+    </plugin>
+  </model>
+</sdf>

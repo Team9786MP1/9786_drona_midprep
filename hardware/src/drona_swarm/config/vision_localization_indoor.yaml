@@ -1,0 +1,84 @@
+# Nominal intrinsics only; live CameraInfo and capture-time TF are mandatory.
+mode: sim
+num_drones: 4
+start_positions:
+- - -1.2
+  - 0.0
+  - 0.023
+- - -0.4
+  - 0.0
+  - 0.023
+- - 0.4
+  - 0.0
+  - 0.023
+- - 1.2
+  - 0.0
+  - 0.023
+arena_bounds:
+  x_min: -1.5
+  x_max: 1.5
+  y_min: -1.5
+  y_max: 1.5
+  z_min: -0.1
+  z_max: 3.048
+camera:
+  fps: 30.0
+  resolution:
+  - 640
+  - 640
+  K:
+  - - 381.3611496301472
+    - 0.0
+    - 320.0
+  - - 0.0
+    - 381.3611496301472
+    - 320.0
+  - - 0.0
+    - 0.0
+    - 1.0
+  dist_coeffs:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  R:
+  - - 0.0
+    - -1.0
+    - 0.0
+  - - -1.0
+    - 0.0
+    - 0.0
+  - - 0.0
+    - 0.0
+    - -1.0
+  T:
+  - 0.0
+  - 0.0
+  - 5.15
+gating:
+  max_frame_staleness_s: 0.15
+  mahalanobis_df: 3
+  stage1_chi2_threshold: 7.815
+  stage2_chi2_threshold: 16.266
+  ambiguity_margin_d2: 2.0
+  lock_max_distance_m: 0.25
+tracker:
+  sigma_accel_xy: 1.5
+  sigma_accel_z: 0.8
+  sigma_meas_xy: 0.015
+  sigma_meas_z: 0.035
+  init_pos_std: 0.05
+  init_vel_std: 0.2
+  min_dt_s: 0.0001
+  max_dt_s: 0.5
+  ok_timeout_s: 0.1
+  lost_timeout_s: 0.5
+simulation:
+  seed: 42
+  pos_noise_std_xy: 0.015
+  pos_noise_std_z: 0.035
+  dropout_prob: 0.05
+  false_positive_rate: 0.1
+  outlier_prob: 0.02
+  outlier_scale_m: 0.6

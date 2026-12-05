@@ -1,0 +1,54 @@
+Run hardware_20261204T110745_4eba311cdad1
+take-off 240.06  landing 276.86  landed 278.5
+
+Settings
+  drones   d1=tag0@192.168.137.212  d2=tag1@192.168.137.196
+  mission  alt 0.8 radius 0.43 wave 0.0 spacing 0.8 mirror_x False xy_limit 1.25 z_limit 1.25
+  bridge   hold 0.4 s / 0.06 m  grace 0.5  telemetry 1.0  kv 2.0 ki 0.6 tilt 6.0
+  tags     size 0.1 height 0.074 yaw_offset 90.0  arena x [-1.25, 1.25] y [-0.75, 0.75]  land_distance 0.35
+
+Timeline ( key events, take-off -5 s to touchdown +2 s )
+    239.446  mission_phase  swarm  takeoff              nominal
+    239.448  safety_mode    swarm  FLIGHT               nominal
+    239.463  bridge_state   d1     ARMING               
+    239.463  bridge_state   d2     ARMING               
+    240.060  bridge_state   d1     TAKEOFF              
+    240.060  bridge_state   d2     TAKEOFF              
+    245.083  bridge_state   d1     FLIGHT               
+    245.083  bridge_state   d2     FLIGHT               
+    245.473  mission_phase  swarm  stabilize            nominal
+    246.473  mission_phase  swarm  formation            nominal
+    249.473  mission_phase  swarm  line_wave            nominal
+    276.247  safety_mode    swarm  SEPARATION_DIVERGE   separation 0.35 m < 0.35 m: d1 and d2: moving apart before landing
+    276.847  safety_mode    swarm  SEPARATION_LAND      separation 0.35 m < 0.35 m: d1 and d2: landing the swarm
+    276.860  onboard_mode   swarm  ONBOARD_LANDING      safety: separation 0.35 m < 0.35 m: d1 and d2: landing the swarm
+    276.860  emergency      swarm  EMERGENCY LANDING    safety: separation 0.35 m < 0.35 m: d1 and d2: landing the swarm
+    276.860  bridge_state   d1     LANDING              
+    276.860  bridge_state   d2     LANDING              
+    276.872  mission_phase  swarm  emergency_landing    latched onboard landing; restart nodes only after checking touchdown
+    278.421  drone_link     d2     lost                 
+    278.500  onboard_mode   swarm  ONBOARD_LANDED       disarmed state confirmed; restart nodes for next run
+    278.500  bridge_state   d1     LANDED               
+    278.500  drone_link     d1     lost                 
+    278.500  bridge_state   d2     LANDED               
+  tracking interruptions in that window: d1 x2, d2 x1
+
+Landing reason: safety: separation 0.35 m < 0.35 m: d1 and d2: landing the swarm
+
+Per drone
+  d1
+    position  take-off -0.43 +0.03  ->  landing start -0.10 -0.06  ->  touchdown -1.06 +0.09
+    drift under control 0.34 m;  drift while landing 0.98 m
+    tag detected: 30 s before take-off 97 %, during flight 100 %
+    battery 4.25 -> 4.01 V
+    highest 1.13 m
+  d2
+    position  take-off +0.43 +0.02  ->  landing start +0.24 -0.15  ->  touchdown +0.19 -0.12
+    drift under control 0.26 m;  drift while landing 0.07 m
+    tag detected: 30 s before take-off 100 %, during flight 100 %
+    battery 4.21 -> 4.01 V
+    highest 1.08 m
+
+Closest separation during flight: 0.33 m
+
+Camera frame gaps over 0.25 s: none

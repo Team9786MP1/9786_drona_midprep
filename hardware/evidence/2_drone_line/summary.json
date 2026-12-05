@@ -1,0 +1,166 @@
+{
+  "source": "hardware",
+  "drones": [
+    "d1",
+    "d2"
+  ],
+  "flight_seconds": 37.800909996032715,
+  "minimum_separation": {
+    "distance_m": 0.3335605312830928,
+    "t_rel": 276.5316572189331,
+    "phase": "line_wave"
+  },
+  "overall": {
+    "d1": {
+      "samples": 757,
+      "valid_fraction": 1.0,
+      "rmse_xy_m": 0.13749255341429117,
+      "rmse_z_m": 0.14775845308115174,
+      "rmse_3d_m": 0.20183350242543135,
+      "max_error_m": 0.46278700637862136,
+      "mean_timing_lag_s": 0.859597530309439
+    },
+    "d2": {
+      "samples": 757,
+      "valid_fraction": 1.0,
+      "rmse_xy_m": 0.11189272652182398,
+      "rmse_z_m": 0.13213949589741183,
+      "rmse_3d_m": 0.17314972891838384,
+      "max_error_m": 0.4473784907085216,
+      "mean_timing_lag_s": 1.088259306236948
+    }
+  },
+  "phases": {
+    "001/line/takeoff": {
+      "drones": {
+        "d1": {
+          "samples": 120,
+          "valid_fraction": 1.0,
+          "rmse_xy_m": 0.18001750629477356,
+          "rmse_z_m": 0.2396831942614439,
+          "rmse_3d_m": 0.29975712866245213,
+          "max_error_m": 0.46278700637862136,
+          "mean_timing_lag_s": 1.2913634688765128
+        },
+        "d2": {
+          "samples": 120,
+          "valid_fraction": 1.0,
+          "rmse_xy_m": 0.09340207138771138,
+          "rmse_z_m": 0.23177156727876463,
+          "rmse_3d_m": 0.24988398575813148,
+          "max_error_m": 0.43831635045820816,
+          "mean_timing_lag_s": 1.2677472558169225
+        }
+      },
+      "formation_rmse_m": 0.10439068971985457,
+      "sync_spread_s": 0.1030118729666483
+    },
+    "001/line/stabilize": {
+      "drones": {
+        "d1": {
+          "samples": 20,
+          "valid_fraction": 1.0,
+          "rmse_xy_m": 0.08533224167543223,
+          "rmse_z_m": 0.08830497520849664,
+          "rmse_3d_m": 0.12279804605907857,
+          "max_error_m": 0.15436876547004239,
+          "mean_timing_lag_s": null
+        },
+        "d2": {
+          "samples": 20,
+          "valid_fraction": 1.0,
+          "rmse_xy_m": 0.031056004932917183,
+          "rmse_z_m": 0.07723708424742458,
+          "rmse_3d_m": 0.08324687757169717,
+          "max_error_m": 0.09481712792100572,
+          "mean_timing_lag_s": null
+        }
+      },
+      "formation_rmse_m": 0.019546003009725626,
+      "sync_spread_s": null
+    },
+    "001/line/formation": {
+      "drones": {
+        "d1": {
+          "samples": 60,
+          "valid_fraction": 1.0,
+          "rmse_xy_m": 0.10558497826162451,
+          "rmse_z_m": 0.044419843771474316,
+          "rmse_3d_m": 0.11454828743892204,
+          "max_error_m": 0.16629396557045106,
+          "mean_timing_lag_s": -0.7120304860747093
+        },
+        "d2": {
+          "samples": 60,
+          "valid_fraction": 1.0,
+          "rmse_xy_m": 0.08265866661982511,
+          "rmse_z_m": 0.07770181151152479,
+          "rmse_3d_m": 0.11344613999400735,
+          "max_error_m": 0.16106894549525932,
+          "mean_timing_lag_s": 0.3859151557066137
+        }
+      },
+      "formation_rmse_m": 0.0612529711117608,
+      "sync_spread_s": 0.7710082463085725
+    },
+    "001/line/line_wave": {
+      "drones": {
+        "d1": {
+          "samples": 548,
+          "valid_fraction": 1.0,
+          "rmse_xy_m": 0.13144904782575675,
+          "rmse_z_m": 0.1299459808081347,
+          "rmse_3d_m": 0.18483725301596038,
+          "max_error_m": 0.4380650684284337,
+          "mean_timing_lag_s": null
+        },
+        "d2": {
+          "samples": 548,
+          "valid_fraction": 1.0,
+          "rmse_xy_m": 0.11975574085290226,
+          "rmse_z_m": 0.09247532057301817,
+          "rmse_3d_m": 0.15130473350926588,
+          "max_error_m": 0.41859551830762987,
+          "mean_timing_lag_s": null
+        }
+      },
+      "formation_rmse_m": 0.12219901548129329,
+      "sync_spread_s": null
+    },
+    "001/line/emergency_landing": {
+      "drones": {
+        "d1": {
+          "samples": 9,
+          "valid_fraction": 1.0,
+          "rmse_xy_m": 0.12400300682438538,
+          "rmse_z_m": 0.10833926328179064,
+          "rmse_3d_m": 0.16466372299304335,
+          "max_error_m": 0.2288813337295362,
+          "mean_timing_lag_s": null
+        },
+        "d2": {
+          "samples": 9,
+          "valid_fraction": 1.0,
+          "rmse_xy_m": 0.1257901155067416,
+          "rmse_z_m": 0.422138025206834,
+          "rmse_3d_m": 0.44048117494931044,
+          "max_error_m": 0.4473784907085216,
+          "mean_timing_lag_s": null
+        }
+      },
+      "formation_rmse_m": 0.08983448711510426,
+      "sync_spread_s": null
+    }
+  },
+  "event_counts": {
+    "localization_phase": 228,
+    "localization_valid": 110,
+    "collision_level": 260,
+    "onboard_mode": 45,
+    "mission": 1,
+    "mission_phase": 5,
+    "safety_mode": 3,
+    "bridge_state": 10,
+    "drone_link": 2
+  }
+}

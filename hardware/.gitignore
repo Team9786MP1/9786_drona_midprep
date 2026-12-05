@@ -1,0 +1,16 @@
+results/**
+!results/.gitkeep
+build/
+install/
+log/
+__pycache__/
+*.pyc
+*.tar
+*.tar.gz
+BUILD_RESULT.json
+reference/
+**/git.file
+**/*.before-*
+.DS_Store
+config/active.yaml
+config/.swarm_base

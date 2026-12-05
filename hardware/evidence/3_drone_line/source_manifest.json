@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-11-16",
+  "application": "Swarm Airlink application",
+  "hardware": "Pluto 1.2 / Primus V5",
+  "runtime_ros": "Humble / Ubuntu 22.04",
+  "sources": [
+    {
+      "name": "Team swarm source",
+      "revision": "local snapshot; identifying repository coordinates omitted for masked submission"
+    },
+    {
+      "name": "Team upgraded hardware workspace",
+      "revision": "local export; no Git history provided"
+    },
+    {
+      "name": "Official Pluto ROS protocol reference",
+      "revision": "c38565bba0aeeb5a9f2741340b528cc3fda03940"
+    }
+  ],
+  "integration": "Browser HTTP camera ingress with upgraded ArUco localization; existing profiled MSP transport and enhanced logger retained.",
+  "runtime_modules": {
+    "src/drona_swarm/drona_swarm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/drona_swarm/drona_swarm/airlink_core.py": "700e1a36fb2bf2d086802f6b528151b5db37af5e0a8c73cd284aaddf974faae5",
+    "src/drona_swarm/drona_swarm/airlink_web.py": "5dc32ef5e89aeb0bb71035fbf85f84c01930a6f779fe34d7c6f1e7ac31df877d",
+    "src/drona_swarm/drona_swarm/camera.py": "1b3b0ad7465ad79e903e1f21ad222caba89d02e3feabe0bfd07659ae1ecd1eb4",
+    "src/drona_swarm/drona_swarm/camera_diagnostics.py": "add256c33b6c1e3dfa4f90697d847a8de316299864e9a850e75777e0b34f6cbd",
+    "src/drona_swarm/drona_swarm/camera_gate.py": "f1e3fd1faf53ed505d79661899afa461dd746f29bdf7826e320d553f766ecb3e",
+    "src/drona_swarm/drona_swarm/collision_monitor.py": "57479f4aee5189d80bf0ac24472b0b71524ecbea6d439e7e359b68b4091ccbf0",
+    "src/drona_swarm/drona_swarm/common.py": "7f7ce70d841bfa84c8d054b29524bbcdcbcacaa3e880b634c0f827d0c63b9c54",
+    "src/drona_swarm/drona_swarm/controller.py": "eee27cc3cd07fec475fbdc5a0d0f4ccf3325924a7c474c11aaaa46bdccc1eae4",
+    "src/drona_swarm/drona_swarm/core.py": "91f680e6de8cce79d36c10de18f241c53a8bdaa08201421d96ae958e55938a60",
+    "src/drona_swarm/drona_swarm/dashboard_core.py": "919be8e1469db3fc2b70e8e5c1a03ff531017ea7b92955e48b6b7b0069c49099",
+    "src/drona_swarm/drona_swarm/dashboard_server.py": "0c4e5c4df44749c53ee9364efbee9de634f7846191d2ea71430cd2a13393c29e",
+    "src/drona_swarm/drona_swarm/external_vision.py": "67d35c10b496e4d4cd8ba7cbd33d818db3633a771916bfb76c2f4a82647234d2",
+    "src/drona_swarm/drona_swarm/external_vision_core.py": "98f51250bb493665155985291e9e6ccbff9921ff5b470fd82aa8af612345ce1f",
+    "src/drona_swarm/drona_swarm/flight_logger.py": "5d706185ab3aa7591125d88982c430decc7b8dc865421890c961347fdec688a0",
+    "src/drona_swarm/drona_swarm/gazebo_command.py": "3e59fc3733040891b7b53520b2efc7551b446e772418d257dbd4a0a5ebe74802",
+    "src/drona_swarm/drona_swarm/gazebo_math.py": "924551c0b97828b73b69925380a807712053efd76add3521c6e9e1a56aeec3db",
+    "src/drona_swarm/drona_swarm/gazebo_rgbd_vision.py": "3e6c0bd981dd56013100f1e0add41eab08a21a691df6b5f33d2608331feb70c9",
+    "src/drona_swarm/drona_swarm/gazebo_truth.py": "5b1f0f5aa54c339acb74674db95203be4cc4408c7882626559c2b70f55eec945",
+    "src/drona_swarm/drona_swarm/hardware_envelope.py": "35b46a31857741b33756468e7cba73c5e2ee8bf4d7509f990140077629ca9305",
+    "src/drona_swarm/drona_swarm/localization.py": "1311330f0fc4fba0fadd33642bef9c1c35075983bcd496d5e1cd1b6bc6be83d8",
+    "src/drona_swarm/drona_swarm/mission.py": "2a6d05e79c4a90856c099f8ec7250ba9f2b614a4481cd0491f11208adf945c0e",
+    "src/drona_swarm/drona_swarm/monitor.py": "8afd44d47e70c6fc3cdc6de2340800038ccb70d7c84f5dead54cf89bd329c42c",
+    "src/drona_swarm/drona_swarm/onboard_landing.py": "82c11cec7980d2af7a9b50dec9ea92f2679fadd424281acbc7fefbd58af02076",
+    "src/drona_swarm/drona_swarm/opencv_viewer.py": "368b3fa6769f1112775ee6d5fe719121a84864141f7f32e5a7d4a405c43caa93",
+    "src/drona_swarm/drona_swarm/plant.py": "49ca362bdc687b820e26d0b0a203af9e6012473c95ad0b7843dcb6df09085a1f",
+    "src/drona_swarm/drona_swarm/pluto_bridge.py": "5d88f4eb8004aadf2a3e3c5aa8ff92a892ad5c00565a2d9c9ec3f41f18b20a40",
+    "src/drona_swarm/drona_swarm/pluto_transport.py": "678d4e306015a8b7c53a8c17bea2f4baed7d1147ff584c0e4f31f9d864d7d7bc",
+    "src/drona_swarm/drona_swarm/positioning_adapter.py": "28ff037ae67a57ca98c47ca5b330efd48a9360038490d5fd1095e1258c70c282",
+    "src/drona_swarm/drona_swarm/rgbd_nodes.py": "5abaafc8f4af79ace3853e6e7ecb740145d25a2fa2f3004f2a1a6802f069b6bb",
+    "src/drona_swarm/drona_swarm/safety.py": "3e439f1a9c5c6fb11f830b74b2a9f258c28c67344c941cab13f409db3d8b55a1",
+    "src/drona_swarm/drona_swarm/safety_math.py": "60e21cbb423c62855aecfd4c38768397e26e4e7ccd0e6d1ef2c3f82f60d5ff17",
+    "src/drona_swarm/drona_swarm/truth_localization.py": "288030fc913e07928f842dd881eb7420c5037c08791569149b7a4f9464449d0f",
+    "src/drona_swarm/drona_swarm/world_builder.py": "3a3f002b2cadf7c1bfa660c09e39c2d435e74dac349477bdba502113c83d6e2b",
+    "src/drona_swarm/launch/hardware.launch.py": "35b560a40da82825a045ed5ee51f8b070c8ec9490010cee881ab14f51896b515",
+    "src/drona_swarm/setup.py": "f800adaf96bc4ff420914bd9035d4e1e92a42185a95449ae7ec081ad71e5e68f",
+    "src/drona_swarm/vision_localization/__init__.py": "c8559a3727f032a9ae4e02017ea87262defdccebe32f56e3b602e40255b3d07f",
+    "src/drona_swarm/vision_localization/association.py": "fc35f247d26cf1e1ff696c56e4565181fcf9ba6d66d58ed28b34ef273579292c",
+    "src/drona_swarm/vision_localization/calibration.py": "13e11be2457a6b555c4561f0d4cf694f97a753f73264bb32f8b49994cd0a0d36",
+    "src/drona_swarm/vision_localization/config.py": "9aa2b67e56a32840a1d4512c49b248b1ff6816160c03ef64f1e53e1d2f1e233c",
+    "src/drona_swarm/vision_localization/detector.py": "ce7b1d209308cc356706ded932dfd0d97afb7e134ca793ddc27f2bbc638a5b4e",
+    "src/drona_swarm/vision_localization/gates.py": "97c32d52a16d8285874bf91435f18ecaa6aaab0bfb5325aadeaa38e24d7e64fc",
+    "src/drona_swarm/vision_localization/pipeline.py": "2e6119561064e24ade6022703afbac0a84965379289cab0f7b7678561ef88711",
+    "src/drona_swarm/vision_localization/run_offline.py": "7c474df744589ebba991bfd2cf478b24a18aa49d5ac2beab5928a307969f463b",
+    "src/drona_swarm/vision_localization/tracker.py": "6bd3fe1844086a1c12823684179790958b5a2b2f614b547155c505037f26f0f8",
+    "src/drona_swarm/vision_localization/verify_and_plot.py": "f999abb9fd4eb618a443c76b0304556bfdd657967400f6a672a90e10cb9aee8d"
+  }
+}

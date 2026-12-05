@@ -1,0 +1,72 @@
+Run hardware_20261203T105610_5c408761f5d1
+take-off 179.651  landing 191.972  landed 193.831
+
+Settings
+  drones   d1=tag0@192.168.137.190  d2=tag1@192.168.137.30  d3=tag6@192.168.137.207
+  mission  alt 0.8 radius 0.43 wave 0.0 spacing 0.8 mirror_x True xy_limit 1.25 z_limit 1.25
+  bridge   hold 0.4 s / 0.06 m  grace 0.5  telemetry 1.0  kv 2.0 ki 0.6 tilt 6.0
+  tags     size 0.1 height 0.074 yaw_offset 90.0  arena x [-1.25, 1.25] y [-0.75, 0.75]  land_distance 0.35
+
+Timeline ( key events, take-off -5 s to touchdown +2 s )
+    179.039  mission_phase  swarm  takeoff              nominal
+    179.045  safety_mode    swarm  FLIGHT               nominal
+    179.051  bridge_state   d1     ARMING               
+    179.051  bridge_state   d2     ARMING               
+    179.051  bridge_state   d3     ARMING               
+    179.651  bridge_state   d1     TAKEOFF              
+    179.651  bridge_state   d2     TAKEOFF              
+    179.651  bridge_state   d3     TAKEOFF              
+    180.184  safety_mode    swarm  HOLD                 stale or invalid localization
+    180.303  safety_mode    swarm  FLIGHT               nominal
+    181.423  safety_mode    swarm  HOLD                 d3: rectangular arena boundary or predicted boundary violation
+    181.665  safety_mode    swarm  FLIGHT               nominal
+    184.655  bridge_state   d1     FLIGHT               
+    184.655  bridge_state   d2     FLIGHT               
+    184.655  bridge_state   d3     FLIGHT               
+    185.021  mission_phase  swarm  stabilize            nominal
+    188.021  mission_phase  swarm  formation            nominal
+    191.363  safety_mode    swarm  SEPARATION_DIVERGE   separation 0.35 m < 0.35 m: d2 and d3: moving apart before landing
+    191.966  safety_mode    swarm  SEPARATION_LAND      separation 0.35 m < 0.35 m: d2 and d3: landing the swarm
+    191.970  onboard_mode   swarm  ONBOARD_LANDING      safety: separation 0.35 m < 0.35 m: d2 and d3: landing the swarm
+    191.972  emergency      swarm  EMERGENCY LANDING    safety: separation 0.35 m < 0.35 m: d2 and d3: landing the swarm
+    191.972  bridge_state   d1     LANDING              
+    191.972  bridge_state   d2     LANDING              
+    191.972  bridge_state   d3     LANDING              
+    192.020  mission_phase  swarm  emergency_landing    latched onboard landing; restart nodes only after checking touchdown
+    193.630  drone_link     d2     lost                 
+    193.771  drone_link     d1     lost                 
+    193.830  onboard_mode   swarm  ONBOARD_LANDED       disarmed state confirmed; restart nodes for next run
+    193.831  bridge_state   d1     LANDED               
+    193.831  bridge_state   d2     LANDED               
+    193.831  bridge_state   d3     LANDED               
+    193.831  drone_link     d3     lost                 
+  tracking interruptions in that window: d1 x5, d2 x10, d3 x3
+
+Landing reason: safety: separation 0.35 m < 0.35 m: d2 and d3: landing the swarm
+
+Per drone
+  d1
+    position  take-off +0.64 -0.02  ->  landing start +0.51 -0.10  ->  touchdown -0.14 +0.02
+    drift under control 0.15 m;  drift while landing 0.66 m
+    heading check: moved +67 deg from the commanded direction ( 206 samples, consistency 0.67; ~0 deg is right )
+    tag detected: 30 s before take-off 100 %, during flight 100 %
+    battery 4.29 -> 4.14 V
+    highest 1.01 m
+  d2
+    position  take-off +0.01 +0.03  ->  landing start -0.29 -0.01  ->  touchdown -0.16 -0.33
+    drift under control 0.29 m;  drift while landing 0.35 m
+    heading check: moved -40 deg from the commanded direction ( 198 samples, consistency 0.37; ~0 deg is right )
+    tag detected: 30 s before take-off 99 %, during flight 99 %
+    battery 4.26 -> 4.13 V
+    highest 1.01 m
+  d3
+    position  take-off -0.64 +0.02  ->  landing start -0.65 -0.02  ->  touchdown -1.22 -0.08
+    drift under control 0.05 m;  drift while landing 0.57 m
+    heading check: moved -22 deg from the commanded direction ( 197 samples, consistency 0.28; ~0 deg is right )
+    tag detected: 30 s before take-off 100 %, during flight 100 %
+    battery 4.23 -> 4.13 V
+    highest 0.93 m
+
+Closest separation during flight: 0.30 m
+
+Camera frame gaps over 0.25 s: 1 in 211 s ( 0 per minute ); near 0 is healthy

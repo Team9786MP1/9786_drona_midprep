@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drona swarm console</title>
+<style>
+:root{
+  --paper:#E4EAEE; --panel:#F8FAFB; --ink:#16202A; --muted:#5A6A79; --rule:#C8D2DA; --grid:#DCE3E9;
+  --d1:#2563C9; --d2:#7C4DCC; --d3:#0F8F8A; --d4:#C2418F; --d5:#6B7F1A;
+  --d6:#1E8FC8; --d7:#9C5A2E; --d8:#3F4FA8; --d9:#5D6B78; --d10:#8E3B6E;
+  --safe:#2E8B57; --advisory:#B08A0C; --warning:#DB6A10; --critical:#CF2A2A; --unknown:#8A96A3;
+  --feed:#1C252D;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#10171D; --panel:#17212A; --ink:#E2E9EF; --muted:#94A4B2; --rule:#2B3946; --grid:#22303B;
+    --d1:#5B93F0; --d2:#A57EEB; --d3:#2EC0B8; --d4:#E46BB4; --d5:#A9C04A;
+    --d6:#56BDEB; --d7:#D9905C; --d8:#8D9BF0; --d9:#A9B6C2; --d10:#D47AB0;
+    --safe:#4CBF7F; --advisory:#E2BC3A; --warning:#F08B3A; --critical:#F25555; --unknown:#7D8995;
+    --feed:#0B1116; color-scheme: dark; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font:14px/1.45 "Ubuntu","Noto Sans","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--d1);outline-offset:2px}
+
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;
+  padding:14px 20px;border-bottom:1px solid var(--rule);background:var(--panel);position:sticky;top:0;z-index:5}
+.brand h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.brand p{margin:0;color:var(--muted);font-size:13px}
+.readouts{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.readout{display:flex;flex-direction:column}
+.readout span{font-size:12px;color:var(--muted)}
+.readout b{font-size:15px;font-weight:600}
+.swarm-state{padding:6px 14px;border-radius:999px;font-weight:700;font-size:15px;color:#fff;background:var(--unknown);min-width:118px;text-align:center}
+.link-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--unknown);margin-right:6px;vertical-align:1px}
+
+.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.controls .group{display:flex;flex-wrap:wrap;gap:6px;padding-right:8px;margin-right:2px;border-right:1px solid var(--rule)}
+.controls .group:last-child{border-right:0}
+.btn{border:1px solid var(--rule);background:var(--paper);padding:6px 11px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--d1);border-color:var(--d1);color:#fff}
+.btn.danger{background:var(--critical);border-color:var(--critical);color:#fff}
+.btn[disabled]{opacity:.55;cursor:progress}
+
+main{padding:16px 20px 28px;display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr))}
+section{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;min-width:0}
+section > h2{margin:0 0 8px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+section > h2 small{font-weight:400;color:var(--muted);font-size:12px}
+
+/* setup: swarm size + formation */
+.setup{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;background:none;border:0;padding:0}
+.setup > div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;min-width:0}
+.setup h2{margin:0 0 10px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.setup h2 small{font-weight:400;color:var(--muted);font-size:12px}
+.fields{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.field{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.field select,.field input[type=number]{font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:4px 6px;min-width:80px}
+.check{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink)}
+.count{display:flex;gap:4px;flex-wrap:wrap}
+.count button{width:34px;height:34px;border:1px solid var(--rule);background:var(--paper);border-radius:6px;cursor:pointer;font-weight:600}
+.count button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.simstate{margin:10px 0 0;font-size:13px}
+.simstate b{font-weight:600}
+.cmd{display:flex;gap:6px;align-items:flex-start;margin-top:8px}
+.cmd code{flex:1;font-size:12px;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:6px 8px;overflow-wrap:anywhere}
+details{margin-top:8px;font-size:12px}
+details pre{max-height:180px;overflow:auto;background:var(--feed);color:#C9D4DE;padding:8px;border-radius:6px;font-size:11px;white-space:pre-wrap}
+.slider{display:grid;grid-template-columns:120px 1fr 150px;gap:10px;align-items:center;margin:6px 0}
+.slider label{font-size:13px}
+.slider input[type=range]{width:100%;accent-color:var(--d1)}
+.slider output{font-size:13px;text-align:right}
+.slider output small{color:var(--muted)}
+.gap{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:6px;color:var(--muted)}
+.gap b{color:var(--ink)}
+.note{font-size:12px;color:var(--muted);margin:6px 0 0}
+
+/* Gazebo feeds */
+.feeds{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:none;border:0;padding:0}
+.feed{background:var(--panel);border:1px solid var(--rule);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.feed-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px}
+.feed-head h3{margin:0;font-size:14px;font-weight:600}
+.feed-head select{max-width:55%;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:2px 4px;font-size:12px}
+.feed-view{position:relative;background:var(--feed);aspect-ratio:4/3;cursor:zoom-in}
+.feed-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.feed-view .wait{position:absolute;inset:0;background:var(--feed);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:#AAB6C1;font-size:13px}
+.feed-meta{padding:6px 10px;color:var(--muted);font-size:12px;border-top:1px solid var(--rule)}
+
+/* map + drones */
+.arena{grid-column:span 5;align-self:start;position:sticky;top:96px}
+.drones{grid-column:span 7;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;background:none;border:0;padding:0;align-content:start}
+canvas{display:block;width:100%}
+#map{aspect-ratio:1/1}
+#side{aspect-ratio:3/1;margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+.drone{background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--dc);border-radius:10px;padding:10px 12px;min-width:0}
+.drone.lvl-CRITICAL{border-color:var(--critical);box-shadow:0 0 0 2px var(--critical) inset}
+@media (prefers-reduced-motion:no-preference){ .drone.lvl-CRITICAL{animation:alarm 1s steps(2) infinite} }
+@keyframes alarm{50%{box-shadow:0 0 0 2px transparent inset}}
+.drone-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.drone-head h3{margin:0;font-size:16px;color:var(--dc)}
+.badge{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;color:#fff;background:var(--unknown)}
+.drone-body{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:start}
+.att{width:92px;height:92px}
+table{border-collapse:collapse;width:100%}
+.vals td,.vals th{padding:1px 4px;text-align:right;font-size:13px;white-space:nowrap}
+.vals th{text-align:left;font-weight:400;color:var(--muted);padding-left:0}
+.vals thead th{text-align:right;font-size:11px;color:var(--muted)}
+.vals thead th:first-child{text-align:left}
+.near{margin-top:6px;font-size:13px;padding-top:6px;border-top:1px dashed var(--rule)}
+.near b{font-weight:600}
+.stale{color:var(--muted)}
+
+/* charts + tables */
+.charts{grid-column:span 7}
+.charts .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.charts h2.inline{margin:0;font-size:15px;font-weight:600}
+.charts h2.inline small{font-weight:400;color:var(--muted);font-size:12px}
+.card .topic{font-size:12px;color:var(--muted);margin:0 0 4px}
+.charts select{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:3px 6px}
+#trend{aspect-ratio:3/1}
+#sep{aspect-ratio:4/1;margin-top:12px}
+.pairs{grid-column:span 5}
+.pairs td,.pairs th{padding:5px 6px;border-bottom:1px solid var(--grid);text-align:right;font-size:13px}
+.pairs th:first-child,.pairs td:first-child{text-align:left}
+.pairs thead th{color:var(--muted);font-weight:400;font-size:12px}
+.lvl{font-weight:700}
+.system{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;background:none;border:0;padding:0}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.card h3{margin:0 0 4px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.card h3 small{font-weight:400;color:var(--muted);font-size:12px}
+.card .big{font-size:17px;font-weight:700}
+.card p{margin:2px 0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.card code{font-size:12px}
+
+#toast{position:fixed;right:18px;bottom:18px;max-width:420px;padding:10px 14px;border-radius:8px;background:var(--ink);color:var(--paper);font-size:13px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:9}
+#toast.show{opacity:1;transform:none}
+#toast.bad{background:var(--critical);color:#fff}
+
+@media (max-width:1200px){ .arena,.drones,.charts,.pairs{grid-column:1/-1} .arena{position:static} .setup{grid-template-columns:1fr} }
+@media (max-width:640px){ .slider{grid-template-columns:1fr} .slider output{text-align:left} }
+@media (max-width:860px){ header{position:static} .feeds{grid-template-columns:1fr} .drones{grid-template-columns:1fr} main{padding:12px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Drona swarm console</h1>
+    <p id="subtitle">PlutoX swarm in the indoor RGB-D arena</p>
+  </div>
+  <div class="readouts">
+    <div class="readout"><span><i class="link-dot" id="linkDot"></i>Link</span><b id="link">Connecting</b></div>
+    <div class="readout"><span>Sim time</span><b id="simTime">–</b></div>
+    <div class="readout"><span>Mission</span><b id="phase">–</b></div>
+    <div class="readout"><span>Min separation</span><b id="minSep">–</b></div>
+    <div class="swarm-state" id="swarmState" title="Worst pairwise collision level from /swarm/collision_status">UNKNOWN</div>
+  </div>
+  <div class="controls" aria-label="Mission commands">
+    <div class="group">
+      <button class="btn primary" data-action="line_circle" title="/mission/select_line_circle_wave: line, Y wave, then rotating circle with Z wave">Line wave, then circle</button>
+      <button class="btn" data-action="circle_wave" title="/mission/select_circle {data: true}">Circle + Z wave</button>
+      <button class="btn" data-action="line_wave" title="/mission/select_circle {data: false}">Line + Y wave</button>
+      <button class="btn" data-action="rotating_wave" title="/mission/select_rotating_circle_wave">Rotating wave</button>
+      <button class="btn" data-action="orbit" title="/mission/select_orbit">Orbit</button>
+    </div>
+    <div class="group">
+      <button class="btn" data-action="stop" title="/mission/stop: hold positions">Hold</button>
+      <button class="btn danger" data-action="land" title="/mission/land">Land</button>
+    </div>
+    <div class="group">
+      <button class="btn" data-action="reset_ids" title="/vision/reset_ids">Reset vision IDs</button>
+      <button class="btn" id="exportCsv">Export CSV</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="setup" aria-label="Flight test setup">
+    <div id="simPanel">
+      <h2>Swarm size <small id="simMode">–</small></h2>
+      <div class="fields">
+        <div class="field">Drones<div class="count" id="countButtons" role="group" aria-label="Number of drones"></div></div>
+      </div>
+      <div class="fields" style="margin-top:10px">
+        <label class="field">Gazebo profile
+          <select id="perfMode"><option value="cpu">CPU (lighter)</option><option value="standard">Standard</option></select></label>
+        <label class="field" id="visionField">Localization
+          <select id="visionMode"><option value="truth">Gazebo truth</option><option value="opencv">Camera markers</option></select></label>
+        <label class="field">Spacing scale
+          <input type="number" id="spacingScale" min="0.8" max="1.0" step="0.05" value="1.0"></label>
+        <label class="check"><input type="checkbox" id="perspective" checked> 3D perspective camera</label>
+        <label class="check" title="Runs gz sim without its window. Cameras still stream here."><input type="checkbox" id="headless"> No Gazebo window (lighter)</label>
+      </div>
+      <div id="simControls"></div>
+    </div>
+    <div id="formationPanel">
+      <h2>Formation <small>radius and amplitude change smoothly while flying</small></h2>
+      <div class="slider">
+        <label for="radius">Ring radius</label>
+        <input type="range" id="radius" min="0.3" max="1.2" step="0.01" value="0.95" disabled>
+        <output id="radiusOut">–</output>
+      </div>
+      <div class="slider">
+        <label for="amplitude">Wave amplitude</label>
+        <input type="range" id="amplitude" min="0" max="0.5" step="0.01" value="0.10" disabled>
+        <output id="amplitudeOut">–</output>
+      </div>
+      <div class="slider">
+        <label for="line_wave">Line wave time</label>
+        <input type="range" id="line_wave" min="6" max="120" step="1" value="20" disabled>
+        <output id="line_waveOut">–</output>
+      </div>
+      <div class="slider">
+        <label for="period">Wave period</label>
+        <input type="range" id="period" min="4" max="30" step="0.5" value="10" disabled>
+        <output id="periodOut">–</output>
+      </div>
+      <div class="gap" id="gapInfo"></div>
+      <div class="fields" style="margin-top:8px">
+        <button class="btn" id="resetFormation" disabled>Reset to default</button>
+      </div>
+      <p class="note" id="formationNote">Waiting for /swarm/mission_config from the mission node.</p>
+    </div>
+  </section>
+
+  <section class="feeds" aria-label="Gazebo camera feeds">
+    <div class="feed" data-default="/arena/rgbd/image">
+      <div class="feed-head"><h3>Overhead camera</h3><select aria-label="Image topic"></select></div>
+      <div class="feed-view"><img alt="Gazebo overhead RGB camera"><div class="wait"></div></div>
+      <div class="feed-meta">–</div>
+    </div>
+    <div class="feed" data-default="/vision/debug/image">
+      <div class="feed-head"><h3>Annotated RGB, IDs and map XYZ</h3><select aria-label="Image topic"></select></div>
+      <div class="feed-view"><img alt="Annotated RGB with drone IDs"><div class="wait"></div></div>
+      <div class="feed-meta">–</div>
+    </div>
+    <div class="feed" data-default="/vision/depth/debug_image">
+      <div class="feed-head"><h3>Annotated depth</h3><select aria-label="Image topic"></select></div>
+      <div class="feed-view"><img alt="Annotated depth image"><div class="wait"></div></div>
+      <div class="feed-meta">–</div>
+    </div>
+  </section>
+
+  <section class="arena">
+    <h2>Arena, top view <small>x right, y up, metres</small></h2>
+    <canvas id="map"></canvas>
+    <canvas id="side" aria-label="Side view, x against z"></canvas>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="drones" id="drones" aria-label="Per-drone telemetry"></section>
+
+  <section class="charts">
+    <div class="row">
+      <h2 class="inline">Trends <small>last 30 s of sim time</small></h2>
+      <select id="metric" aria-label="Trend metric">
+        <option value="z">Altitude z (m)</option>
+        <option value="speed">Speed (m/s)</option>
+        <option value="vz">Vertical speed vz (m/s)</option>
+        <option value="roll">Roll (°)</option>
+        <option value="pitch">Pitch (°)</option>
+        <option value="yaw">Yaw (°)</option>
+        <option value="x">Position x (m)</option>
+        <option value="y">Position y (m)</option>
+      </select>
+    </div>
+    <canvas id="trend"></canvas>
+    <canvas id="sep" aria-label="Minimum pair separation over time"></canvas>
+  </section>
+
+  <section class="pairs">
+    <h2>Pairwise collision check <small id="collAge">–</small></h2>
+    <p class="note" style="margin:0 0 6px" id="pairNote"></p>
+    <table>
+      <thead><tr><th>Pair</th><th>Now (m)</th><th>Closest predicted (m)</th><th>In (s)</th><th>Level</th></tr></thead>
+      <tbody id="pairRows"></tbody>
+    </table>
+    <button class="btn" id="pairToggle" style="margin-top:8px;display:none"></button>
+    <p style="font-size:12px;color:var(--muted);margin:8px 0 0" id="thresholds"></p>
+  </section>
+
+  <section class="system" id="system" aria-label="Swarm status topics"></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+let IDS = ['d1','d2','d3','d4'], N = 0, showAllPairs = false;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const DC = id => css('--' + id);
+const LVL = l => css('--' + String(l || 'unknown').toLowerCase()) || css('--unknown');
+const f = (v, d = 2) => (v === null || v === undefined || !isFinite(v)) ? '–' : Number(v).toFixed(d);
+const HISTORY_MAX = 6000, WINDOW = 30;
+let latest = null, history = [], lastSim = null;
+
+/* ---------- drone cards ---------- */
+const dronesEl = document.getElementById('drones');
+function buildCards(n) {
+  N = n; IDS = Array.from({length: n}, (_, i) => 'd' + (i + 1));
+  dronesEl.innerHTML = '';
+  IDS.forEach((id, i) => {
+    const el = document.createElement('article');
+    el.className = 'drone'; el.id = 'card-' + id; el.style.setProperty('--dc', DC(id));
+    el.innerHTML = `
+    <div class="drone-head"><h3>Drone ${i+1}</h3><span class="badge">UNKNOWN</span></div>
+    <div class="drone-body">
+      <canvas class="att" width="184" height="184" aria-label="Attitude indicator"></canvas>
+      <table class="vals">
+        <thead><tr><th></th><th>x</th><th>y</th><th>z</th><th>|v|</th></tr></thead>
+        <tbody>
+          <tr><th>Position m</th><td data-k="px"></td><td data-k="py"></td><td data-k="pz"></td><td></td></tr>
+          <tr><th>Velocity m/s</th><td data-k="vx"></td><td data-k="vy"></td><td data-k="vz"></td><td data-k="sp"></td></tr>
+          <tr><th>Estimate m</th><td data-k="ex"></td><td data-k="ey"></td><td data-k="ez"></td><td data-k="ee" title="Estimate error vs Gazebo truth"></td></tr>
+        </tbody>
+        <thead><tr><th></th><th>roll</th><th>pitch</th><th>yaw</th><th></th></tr></thead>
+        <tbody>
+          <tr><th>Attitude °</th><td data-k="r"></td><td data-k="p"></td><td data-k="y"></td><td></td></tr>
+          <tr><th>Body rates °/s</th><td data-k="wr"></td><td data-k="wp"></td><td data-k="wy"></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="near" data-k="near">Waiting for collision monitor</div>`;
+    dronesEl.appendChild(el);
+  });
+  document.getElementById('legend').innerHTML =
+    IDS.map((id,i)=>`<span><i style="background:${DC(id)}"></i>Drone ${i+1}</span>`).join('') +
+    `<span>Filled: Gazebo truth. Hollow: estimate. Ring: half the critical distance, so touching rings mean critical.</span>`;
+  history = []; lastSim = null;
+}
+
+/* ---------- feeds ---------- */
+const FEED_HINTS = {
+  '/arena/perspective/image': 'This view needs perspective_camera:=true (the default) and a running Gazebo.',
+  '/vision/debug/image': 'Annotations come from the camera vision nodes; check that Gazebo is running.',
+  '/vision/depth/debug_image': 'Annotations come from the camera vision nodes; check that Gazebo is running.',
+  '/arena/rgbd/image': 'Check that Gazebo is running and not paused.'};
+const FEED_TITLES = {'/arena/rgbd/image':'Overhead camera', '/vision/debug/image':'Annotated RGB, IDs and map XYZ',
+  '/vision/depth/debug_image':'Annotated depth', '/arena/perspective/image':'3D perspective view',
+  '/arena/rgbd/depth_image':'Raw depth'};
+const feeds = [...document.querySelectorAll('.feed')];
+feeds.forEach(fd => {
+  fd.topic = fd.dataset.default;
+  const img = fd.querySelector('img'), sel = fd.querySelector('select');
+  img.src = '/video?topic=' + encodeURIComponent(fd.topic);
+  sel.innerHTML = `<option>${fd.topic}</option>`;
+  sel.onchange = () => { fd.manual = true; fd.topic = sel.value; img.src = '/video?topic=' + encodeURIComponent(fd.topic); };
+  img.onerror = () => setTimeout(() => { img.src = '/video?topic=' + encodeURIComponent(fd.topic) + '&r=' + Date.now(); }, 2000);
+  fd.querySelector('.feed-view').onclick = e => {
+    const v = e.currentTarget;
+    if (document.fullscreenElement) document.exitFullscreen(); else v.requestFullscreen?.();
+  };
+});
+function updateFeeds(s) {
+  const defaults = s.default_feeds || [];
+  feeds.forEach((fd, k) => {
+    if (!fd.manual && defaults[k] && defaults[k] !== fd.topic) {
+      fd.topic = defaults[k];
+      fd.querySelector('img').src = '/video?topic=' + encodeURIComponent(fd.topic);
+      fd.querySelector('h3').textContent = FEED_TITLES[fd.topic] || fd.topic;
+    }
+    const sel = fd.querySelector('select');
+    const topics = s.image_topics || [];
+    const want = topics.join('|');
+    if (sel.dataset.list !== want) {
+      sel.innerHTML = topics.map(t => `<option ${t===fd.topic?'selected':''}>${t}</option>`).join('');
+      sel.dataset.list = want;
+    }
+    const info = (s.images || {})[fd.topic];
+    const wait = fd.querySelector('.wait'), meta = fd.querySelector('.feed-meta');
+    const live = info && info.age !== null && info.age < 2.5 && !info.error;
+    wait.style.display = live ? 'none' : 'flex';
+    wait.textContent = info && info.error ? `Cannot show ${fd.topic}: ${info.error}` :
+      `No frames on ${fd.topic} yet. ` + (FEED_HINTS[fd.topic] || 'Check that Gazebo is running.');
+    meta.textContent = info && info.size ? `${fd.topic}   ${info.size[0]}×${info.size[1]} ${info.encoding}   ${f(info.fps,1)} fps` : fd.topic;
+  });
+}
+
+/* ---------- canvas helpers ---------- */
+function fit(c) {
+  const r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  const ctx = c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  return [ctx, r.width, r.height];
+}
+
+function drawMap(s) {
+  const [ctx, W, H] = fit(document.getElementById('map'));
+  const L = s.limits.xy_limit, R = L + 0.25, sc = Math.min(W, H) / (2 * R);
+  const X = x => W/2 + x*sc, Y = y => H/2 - y*sc;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle = css('--grid'); ctx.lineWidth = 1;
+  for (let g = -Math.floor(R/0.25)*0.25; g <= R; g += 0.25) {
+    ctx.beginPath(); ctx.moveTo(X(g),0); ctx.lineTo(X(g),H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,Y(g)); ctx.lineTo(W,Y(g)); ctx.stroke();
+  }
+  ctx.strokeStyle = css('--muted'); ctx.setLineDash([6,5]); ctx.strokeRect(X(-L), Y(L), 2*L*sc, 2*L*sc); ctx.setLineDash([]);
+  ctx.fillStyle = css('--muted'); ctx.font = '11px Ubuntu, system-ui';
+  ctx.fillText(`flight limit ±${L} m`, X(-L)+4, Y(L)-5);
+  ctx.beginPath(); ctx.moveTo(X(0)-5,Y(0)); ctx.lineTo(X(0)+5,Y(0)); ctx.moveTo(X(0),Y(0)-5); ctx.lineTo(X(0),Y(0)+5); ctx.stroke();
+
+  // trails
+  const tNow = s.sim_time;
+  IDS.forEach((id, i) => {
+    ctx.strokeStyle = DC(id); ctx.globalAlpha = .45; ctx.lineWidth = 1.5; ctx.beginPath();
+    let started = false;
+    for (const h of history) {
+      if (tNow - h.t > 10) continue;
+      const d = h.d[i]; if (!d || d.x === null) continue;
+      if (!started) { ctx.moveTo(X(d.x), Y(d.y)); started = true; } else ctx.lineTo(X(d.x), Y(d.y));
+    }
+    ctx.stroke(); ctx.globalAlpha = 1;
+  });
+  const pos = {}; s.drones.forEach(d => { if (d.truth) pos[d.id] = d.truth.p; });
+  // pair links
+  (s.collision.pairs || []).forEach(p => {
+    if (!pos[p.a] || !pos[p.b] || p.level === 'SAFE' || p.level === 'UNKNOWN') return;
+    ctx.strokeStyle = LVL(p.level); ctx.lineWidth = p.level === 'CRITICAL' ? 3 : 2;
+    ctx.beginPath(); ctx.moveTo(X(pos[p.a][0]),Y(pos[p.a][1])); ctx.lineTo(X(pos[p.b][0]),Y(pos[p.b][1])); ctx.stroke();
+    const mx = (pos[p.a][0]+pos[p.b][0])/2, my = (pos[p.a][1]+pos[p.b][1])/2;
+    ctx.fillStyle = LVL(p.level); ctx.font = 'bold 12px Ubuntu, system-ui';
+    ctx.fillText(f(p.distance_m) + ' m', X(mx)+4, Y(my)-4);
+  });
+  s.drones.forEach((d, i) => {
+    const col = DC(d.id);
+    if (d.estimate && d.estimate.valid) {
+      ctx.strokeStyle = col; ctx.lineWidth = 1.5;
+      ctx.strokeRect(X(d.estimate.p[0])-6, Y(d.estimate.p[1])-6, 12, 12);
+    }
+    if (!d.truth) return;
+    const [x,y] = d.truth.p, yaw = d.truth.rpy_deg[2] * Math.PI/180;
+    ctx.strokeStyle = LVL(d.collision.level); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(X(x),Y(y), s.limits.critical_distance/2*sc, 0, 2*Math.PI); ctx.stroke();
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(X(x),Y(y), 8, 0, 2*Math.PI); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.beginPath();
+    ctx.moveTo(X(x),Y(y)); ctx.lineTo(X(x)+Math.cos(yaw)*18, Y(y)-Math.sin(yaw)*18); ctx.stroke();
+    ctx.fillStyle = css('--ink'); ctx.font = '600 12px Ubuntu, system-ui';
+    ctx.fillText(`D${i+1}  z ${f(d.truth.p[2])}`, X(x)+11, Y(y)+16);
+  });
+}
+
+function drawSide(s) {
+  const [ctx, W, H] = fit(document.getElementById('side'));
+  const L = s.limits.xy_limit + .25, zMax = 2.0, pad = 14;
+  const X = x => W/2 + x * (W/2 - 4) / L, Z = z => H - pad - z * (H - pad - 16) / zMax;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle = css('--rule'); ctx.beginPath(); ctx.moveTo(0,Z(0)); ctx.lineTo(W,Z(0)); ctx.stroke();
+  ctx.strokeStyle = css('--grid');
+  for (let z = .5; z <= zMax; z += .5) { ctx.beginPath(); ctx.moveTo(0,Z(z)); ctx.lineTo(W,Z(z)); ctx.stroke(); }
+  ctx.fillStyle = css('--muted'); ctx.font = '11px Ubuntu, system-ui';
+  ctx.fillText('side view: x against z (m)', 4, 12);
+  for (let z = .5; z <= zMax; z += .5) ctx.fillText(z.toFixed(1) + ' m', W-34, Z(z)+12);
+  s.drones.forEach(d => {
+    if (!d.truth) return;
+    ctx.fillStyle = DC(d.id); ctx.beginPath(); ctx.arc(X(d.truth.p[0]), Z(d.truth.p[2]), 6, 0, 2*Math.PI); ctx.fill();
+  });
+}
+
+function drawAttitude(c, t, col) {
+  const ctx = c.getContext('2d'), S = c.width, r = S/2 - 8;
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,S,S);
+  ctx.save(); ctx.translate(S/2,S/2);
+  ctx.beginPath(); ctx.arc(0,0,r,0,2*Math.PI); ctx.clip();
+  if (t) {
+    const roll = t.rpy_deg[0]*Math.PI/180, pitch = t.rpy_deg[1];
+    ctx.rotate(-roll); const off = Math.max(-r, Math.min(r, pitch * r/30));
+    ctx.fillStyle = '#5E9BD6'; ctx.fillRect(-S,-S,2*S,S+off);
+    ctx.fillStyle = '#8A6A47'; ctx.fillRect(-S,off,2*S,S);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-S,off); ctx.lineTo(S,off); ctx.stroke();
+    ctx.lineWidth = 1;
+    for (const p of [-20,-10,10,20]) { const yy = off - p*r/30; ctx.beginPath(); ctx.moveTo(-14,yy); ctx.lineTo(14,yy); ctx.stroke(); }
+  } else { ctx.fillStyle = css('--grid'); ctx.fillRect(-S,-S,2*S,2*S); }
+  ctx.restore();
+  ctx.save(); ctx.translate(S/2,S/2);
+  ctx.strokeStyle = '#FFD24A'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(-r*.55,0); ctx.lineTo(-r*.15,0); ctx.lineTo(0,r*.12); ctx.lineTo(r*.15,0); ctx.lineTo(r*.55,0); ctx.stroke();
+  ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0,0,r+2,0,2*Math.PI); ctx.stroke();
+  if (t) { // yaw marker on the bezel: 0 deg = +x (right), counter-clockwise positive, same as the map
+    const yaw = t.rpy_deg[2]*Math.PI/180; ctx.fillStyle = css('--ink');
+    ctx.beginPath(); ctx.arc((r+2)*Math.cos(yaw), -(r+2)*Math.sin(yaw), 7, 0, 2*Math.PI); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawTrend(s) {
+  const [ctx, W, H] = fit(document.getElementById('trend'));
+  const key = document.getElementById('metric').value, pad = {l:44,r:10,t:8,b:20};
+  ctx.clearRect(0,0,W,H);
+  const t1 = s.sim_time, t0 = t1 - WINDOW, rows = history.filter(h => h.t >= t0);
+  let lo = Infinity, hi = -Infinity;
+  rows.forEach(h => h.d.forEach(d => { const v = d && d[key]; if (v !== null && v !== undefined && isFinite(v)) { lo = Math.min(lo,v); hi = Math.max(hi,v); } }));
+  if (!isFinite(lo)) { ctx.fillStyle = css('--muted'); ctx.font = '13px Ubuntu, system-ui'; ctx.fillText('Waiting for Gazebo odometry', pad.l, H/2); return; }
+  if (hi - lo < 0.2) { const m = (hi+lo)/2; lo = m-.1; hi = m+.1; }
+  const span = hi - lo; lo -= span*.08; hi += span*.08;
+  axes(ctx, W, H, pad, lo, hi, t0, t1);
+  IDS.forEach((id,i) => {
+    ctx.strokeStyle = DC(id); ctx.lineWidth = 1.8; ctx.beginPath(); let go = false;
+    rows.forEach(h => { const v = h.d[i] && h.d[i][key]; if (v === null || v === undefined) { go = false; return; }
+      const x = pad.l + (h.t - t0)/(t1 - t0)*(W-pad.l-pad.r), y = pad.t + (hi - v)/(hi - lo)*(H-pad.t-pad.b);
+      if (!go) { ctx.moveTo(x,y); go = true; } else ctx.lineTo(x,y); });
+    ctx.stroke();
+  });
+}
+
+function drawSep(s) {
+  const [ctx, W, H] = fit(document.getElementById('sep'));
+  const pad = {l:44,r:10,t:16,b:20}; ctx.clearRect(0,0,W,H);
+  const t1 = s.sim_time, t0 = t1 - WINDOW, rows = history.filter(h => h.t >= t0);
+  const lim = s.limits; let hi = Math.max(lim.safe_distance*1.6, ...rows.map(h => h.sep ?? 0)), lo = 0;
+  axes(ctx, W, H, pad, lo, hi, t0, t1);
+  const Y = v => pad.t + (hi - v)/(hi - lo)*(H-pad.t-pad.b), Xt = t => pad.l + (t - t0)/(t1 - t0)*(W-pad.l-pad.r);
+  [['critical',lim.critical_distance,90],['warning',lim.warning_distance,190],['safe',lim.safe_distance,290]].forEach(([n,v,dx]) => {
+    ctx.strokeStyle = LVL(n === 'safe' ? 'advisory' : n); ctx.setLineDash([4,4]); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(pad.l,Y(v)); ctx.lineTo(W-pad.r,Y(v)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = ctx.strokeStyle; ctx.font = '11px Ubuntu, system-ui'; ctx.fillText(`${n} ${v} m`, W-pad.r-dx, Y(v)-3);
+  });
+  for (const [k, colr, w] of [['sep', css('--ink'), 2], ['pred', css('--muted'), 1.2]]) {
+    ctx.strokeStyle = colr; ctx.lineWidth = w; ctx.beginPath(); let go = false;
+    rows.forEach(h => { const v = h[k]; if (v === null || v === undefined) { go = false; return; }
+      if (!go) { ctx.moveTo(Xt(h.t),Y(v)); go = true; } else ctx.lineTo(Xt(h.t),Y(v)); });
+    ctx.stroke();
+  }
+  ctx.fillStyle = css('--muted'); ctx.font = '11px Ubuntu, system-ui';
+  ctx.fillText('minimum pair separation: now (dark), closest predicted (light)', pad.l, 11);
+}
+
+function axes(ctx, W, H, pad, lo, hi, t0, t1) {
+  ctx.strokeStyle = css('--grid'); ctx.fillStyle = css('--muted'); ctx.font = '11px Ubuntu, system-ui'; ctx.lineWidth = 1;
+  for (let k = 0; k <= 4; k++) {
+    const v = lo + (hi-lo)*k/4, y = pad.t + (hi - v)/(hi - lo)*(H-pad.t-pad.b);
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(W-pad.r,y); ctx.stroke(); ctx.fillText(v.toFixed(2), 2, y+4);
+  }
+  for (let s = 0; s <= WINDOW; s += 10) {
+    const x = pad.l + s/WINDOW*(W-pad.l-pad.r); ctx.fillText(s === WINDOW ? 'now' : `-${WINDOW - s}s`, x-10, H-4);
+  }
+}
+
+/* ---------- render ---------- */
+function render(s) {
+  latest = s;
+  if (s.num_drones !== N) {
+    buildCards(s.num_drones);
+    document.getElementById('subtitle').textContent = `${N} PlutoX drones in the indoor RGB-D arena`;
+  }
+  renderSetup(s);
+  document.getElementById('simTime').textContent = f(s.sim_time, 1) + ' s';
+  const mission = s.status.mission;
+  document.getElementById('phase').textContent = mission ? `${mission.mission || '–'}, ${mission.phase}` : 'No status yet';
+  const st = s.collision.age !== null && s.collision.age < 1 ? s.collision.status : 'UNKNOWN';
+  const ss = document.getElementById('swarmState'); ss.textContent = st; ss.style.background = LVL(st);
+
+  let minNow = null, minPred = null;
+  (s.collision.pairs || []).forEach(p => {
+    if (p.distance_m !== null && (minNow === null || p.distance_m < minNow)) minNow = p.distance_m;
+    if (p.predicted_distance_m !== null && (minPred === null || p.predicted_distance_m < minPred)) minPred = p.predicted_distance_m;
+  });
+  if (minNow === null) s.drones.forEach(d => { const n = d.truth_nearest; if (n && n.distance_m !== null && (minNow === null || n.distance_m < minNow)) minNow = n.distance_m; });
+  document.getElementById('minSep').textContent = minNow === null ? '–' : f(minNow) + ' m';
+
+  s.drones.forEach((d, i) => {
+    const el = document.getElementById('card-' + d.id), t = d.truth, e = d.estimate, c = d.collision;
+    const set = (k, v) => { const n = el.querySelector(`[data-k="${k}"]`); if (n) n.textContent = v; };
+    const stale = d.truth_age === null || d.truth_age > 1;
+    el.querySelector('.vals').classList.toggle('stale', stale);
+    if (t) {
+      set('px', f(t.p[0])); set('py', f(t.p[1])); set('pz', f(t.p[2]));
+      set('vx', f(t.v[0])); set('vy', f(t.v[1])); set('vz', f(t.v[2])); set('sp', f(t.speed));
+      set('r', f(t.rpy_deg[0],1)); set('p', f(t.rpy_deg[1],1)); set('y', f(t.rpy_deg[2],1));
+      set('wr', f(t.rates_deg[0],1)); set('wp', f(t.rates_deg[1],1)); set('wy', f(t.rates_deg[2],1));
+    }
+    if (e) { set('ex', f(e.p[0])); set('ey', f(e.p[1])); set('ez', f(e.p[2])); set('ee', e.valid ? 'Δ ' + f(d.estimate_error_m, 3) : 'invalid'); }
+    const lvl = (s.collision.age !== null && s.collision.age < 1) ? c.level : 'UNKNOWN';
+    const badge = el.querySelector('.badge'); badge.textContent = lvl + (d.flagged ? ', flagged' : ''); badge.style.background = LVL(lvl);
+    el.className = 'drone lvl-' + lvl;
+    const nb = c.nearest ? 'Drone ' + c.nearest.slice(1) : null;
+    let near;
+    if (nb) near = `Nearest <b>${nb}</b> at <b>${f(c.distance_m)} m</b>, closest predicted <b>${f(c.predicted_distance_m)} m</b> in ${f(c.time_to_closest_s,2)} s`;
+    else if (d.truth_nearest && d.truth_nearest.nearest) near = `Collision monitor silent. Gazebo truth: nearest Drone ${d.truth_nearest.nearest.slice(1)} at ${f(d.truth_nearest.distance_m)} m`;
+    else near = 'Waiting for collision monitor and odometry';
+    el.querySelector('[data-k="near"]').innerHTML = near;
+    drawAttitude(el.querySelector('canvas'), t, DC(d.id));
+  });
+
+  const allPairs = (s.collision.pairs || []).filter(p => IDS.includes(p.a) && IDS.includes(p.b))
+    .sort((a, b) => (a.predicted_distance_m ?? 1e9) - (b.predicted_distance_m ?? 1e9));
+  const shown = showAllPairs ? allPairs : allPairs.slice(0, 8);
+  const tog = document.getElementById('pairToggle');
+  tog.style.display = allPairs.length > 8 ? '' : 'none';
+  tog.textContent = showAllPairs ? 'Show the closest 8' : `Show all ${allPairs.length} pairs`;
+  document.getElementById('pairNote').textContent = allPairs.length ? `${allPairs.length} pairs for ${N} drones, closest predicted first` : '';
+  const rows = shown.map(p => `<tr><td>Drone ${p.a.slice(1)} and ${p.b.slice(1)}</td>
+    <td>${f(p.distance_m)}</td><td>${f(p.predicted_distance_m)}</td><td>${f(p.time_to_closest_s)}</td>
+    <td class="lvl" style="color:${LVL(p.level)}">${p.level}</td></tr>`).join('');
+  document.getElementById('pairRows').innerHTML = rows || `<tr><td colspan="5">No report on /swarm/collision_status yet</td></tr>`;
+  document.getElementById('collAge').textContent = s.collision.age === null ? 'no data' : `updated ${f(s.collision.age,1)} s ago`;
+  const L = s.limits;
+  document.getElementById('thresholds').textContent =
+    `Critical at or below ${L.critical_distance} m, warning at or below ${L.warning_distance} m, advisory below ${L.safe_distance} m (closest predicted distance).`;
+
+  renderSystem(s);
+  updateFeeds(s);
+  record(s, minNow, minPred);
+  drawMap(s); drawSide(s); drawTrend(s); drawSep(s);
+}
+
+document.getElementById('pairToggle').onclick = () => { showAllPairs = !showAllPairs; latest && render(latest); };
+
+/* ---------- setup: swarm size + formation ---------- */
+let wantN = null, simFormInit = false, editing = null, lastTargets = '';
+const countEl = document.getElementById('countButtons');
+for (let k = 2; k <= 10; k++) {
+  const b = document.createElement('button'); b.textContent = k; b.type = 'button';
+  b.onclick = () => { wantN = k; latest && renderSetup(latest); };
+  countEl.appendChild(b);
+}
+function simOptions() {
+  return { num_drones: wantN, performance_mode: document.getElementById('perfMode').value,
+    vision_mode: wantN === 4 ? document.getElementById('visionMode').value : 'truth',
+    spacing_scale: Number(document.getElementById('spacingScale').value),
+    perspective_camera: document.getElementById('perspective').checked,
+    headless: document.getElementById('headless').checked };
+}
+function launchCommand(o) {
+  return ['ros2 launch drona_swarm indoor_rgbd.launch.py', `num_drones:=${o.num_drones}`, `vision_mode:=${o.vision_mode}`,
+    `performance_mode:=${o.performance_mode}`, 'opencv_window:=false', `spacing_scale:=${o.spacing_scale}`,
+    `perspective_camera:=${o.perspective_camera}`, `headless:=${o.headless}`].join(' ');
+}
+function renderSetup(s) {
+  const sup = s.supervisor || {};
+  if (!simFormInit && sup.options) {
+    document.getElementById('perfMode').value = sup.options.performance_mode;
+    document.getElementById('visionMode').value = sup.options.vision_mode;
+    document.getElementById('spacingScale').value = sup.options.spacing_scale;
+    document.getElementById('perspective').checked = sup.options.perspective_camera;
+    document.getElementById('headless').checked = sup.options.headless;
+    simFormInit = true;
+  }
+  if (wantN === null) wantN = s.num_drones || 4;
+  [...countEl.children].forEach(b => b.setAttribute('aria-pressed', Number(b.textContent) === wantN));
+  document.getElementById('visionField').style.display = wantN === 4 ? '' : 'none';
+  const o = simOptions(), ctl = document.getElementById('simControls');
+  const running = sup.running, n = s.num_drones;
+  document.getElementById('simMode').textContent = sup.enabled ? 'launches Gazebo from here' : 'set when the launch starts';
+  const mode = sup.enabled ? 'sup' : 'cmd';
+  if (ctl.dataset.mode !== mode) {
+    ctl.dataset.mode = mode;
+    ctl.innerHTML = sup.enabled ? `
+      <div class="fields" style="margin-top:12px">
+        <button class="btn primary" id="simStart"></button>
+        <button class="btn" id="simStop">Stop simulation</button></div>
+      <p class="simstate" id="simState"></p>
+      <details><summary>Launch log</summary><pre id="simLog"></pre></details>` : `
+      <p class="simstate" id="simState"></p>
+      <div class="cmd" id="cmdRow"><code id="cmdText"></code><button class="btn" id="copyCmd">Copy</button></div>
+      <p class="note">For one-click relaunching from this page, start the dashboard with <code>bash scripts/swarm_dashboard.sh</code>.</p>`;
+    const st = document.getElementById('simStart'), sp = document.getElementById('simStop'), cp = document.getElementById('copyCmd');
+    if (st) st.onclick = () => simAction(latest.supervisor.running ? 'restart' : 'start');
+    if (sp) sp.onclick = () => post('/api/sim/stop', {});
+    if (cp) cp.onclick = () => navigator.clipboard?.writeText(document.getElementById('cmdText').textContent).then(() => toast('Command copied'));
+  }
+  const stateEl = document.getElementById('simState');
+  if (sup.enabled) {
+    stateEl.innerHTML = sup.stopping ? 'Stopping the simulation…' :
+      running ? `Running <b>${sup.options.num_drones} drones</b> for ${Math.round(sup.uptime)} s` :
+      sup.returncode !== null && sup.returncode !== undefined ? `Stopped (exit code ${sup.returncode})` : 'No simulation running';
+    const st = document.getElementById('simStart');
+    st.textContent = running ? (wantN === sup.options.num_drones ? 'Restart' : `Relaunch with ${wantN} drones`) : `Launch ${wantN} drones`;
+    st.disabled = !!sup.stopping || simBusy;
+    document.getElementById('simStop').disabled = !running || !!sup.stopping;
+    const pre = document.getElementById('simLog'), atEnd = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 4;
+    const text = (sup.log || []).join('\n') || 'No output yet';
+    if (pre.textContent !== text) { pre.textContent = text; if (atEnd) pre.scrollTop = pre.scrollHeight; }
+  } else {
+    stateEl.innerHTML = `Running <b>${n} drones</b>. ` + (wantN === n ? 'Pick another number to get the command for it.' :
+      `To fly ${wantN} drones, stop the launch with Ctrl+C and run:`);
+    document.getElementById('cmdRow').style.display = wantN === n ? 'none' : '';
+    document.getElementById('cmdText').textContent = launchCommand(o);
+  }
+  renderFormation(s);
+}
+let simBusy = false;
+async function simAction(kind) {
+  simBusy = true;
+  if (kind === 'restart') {
+    await post('/api/sim/stop', {});
+    const t0 = Date.now();
+    while (Date.now() - t0 < 30000) {
+      await new Promise(r => setTimeout(r, 1000));
+      if (latest && !latest.supervisor.running && !latest.supervisor.stopping) break;
+    }
+  }
+  await post('/api/sim/start', simOptions());
+  simBusy = false;
+}
+['perfMode','visionMode','spacingScale','perspective','headless'].forEach(id => document.getElementById(id).onchange = () => latest && renderSetup(latest));
+
+const sliders = {radius: [2, ' m'], amplitude: [2, ' m'], line_wave: [0, ' s'], period: [1, ' s']};
+function renderFormation(s) {
+  const c = s.mission_config, note = document.getElementById('formationNote');
+  Object.keys(sliders).forEach(k => document.getElementById(k).disabled = !c);
+  document.getElementById('resetFormation').disabled = !c;
+  if (!c) { note.textContent = 'Waiting for /swarm/mission_config. Start the swarm launch to tune the formation.'; return; }
+  const sig = JSON.stringify([c.radius.min, c.radius.max, c.radius.target, c.amplitude.target, c.period.target, c.line_wave && c.line_wave.target]);
+  Object.keys(sliders).forEach(k => {
+    const el = document.getElementById(k), cfg = c[k], [d, unit] = sliders[k];
+    if (!cfg) { el.disabled = true; return; }
+    el.min = cfg.min; el.max = cfg.max;
+    if (editing !== k && sig !== lastTargets) el.value = cfg.target;
+    const moving = Math.abs(cfg.current - cfg.target) > 0.005;
+    document.getElementById(k + 'Out').innerHTML = `${Number(el.value).toFixed(d)}${unit}` +
+      (moving ? ` <small>now ${f(cfg.current, d)}</small>` : '');
+  });
+  lastTargets = sig;
+  const r = Number(document.getElementById('radius').value), n = c.num_drones;
+  const chord = 2 * r * Math.sin(Math.PI / n), L = s.limits;
+  const lvl = chord <= L.critical_distance ? 'critical' : chord <= L.warning_distance ? 'warning' : chord < L.safe_distance ? 'advisory' : 'safe';
+  const A = Number(document.getElementById('amplitude').value), T = Number(document.getElementById('period').value);
+  document.getElementById('gapInfo').innerHTML =
+    `<span>Neighbour gap <b style="color:${LVL(lvl)}">${chord.toFixed(2)} m</b></span>` +
+    `<span>Allowed radius for ${n} drones <b>${f(c.radius.min)} to ${f(c.radius.max)} m</b></span>` +
+    `<span>Peak wave speed <b>${(A * 2 * Math.PI / T).toFixed(2)} m/s</b></span>` +
+    `<span>Altitude <b>${f(c.altitude)} m</b>, wave from ${f(c.altitude - A)} to ${f(c.altitude + A)} m</span>`;
+  const lw = c.line_wave ? c.line_wave.target : 20;
+  note.textContent = `Pattern ${c.mission}, phase ${c.phase}. "Line wave, then circle": take off from the line, ` +
+    `Y wave for ${Math.round(lw)} s, move to the ring, then rotate with a Z wave. ` +
+    (c.line_rows === 2 ? `${n} drones fly the line as two parallel rows, because one straight line of ${n} does not fit the 3 m arena. ` : '') +
+    `Amplitude changes apply at once; a new radius applies once the drones are on the ring; ` +
+    `line wave time and period apply at the next start.`;
+  const lineBtn = document.querySelector('[data-action="line_wave"]');
+  lineBtn.disabled = !c.line_available; lineBtn.title = c.line_available ? '/mission/select_circle {data: false}' : `A line of ${n} drones does not fit the arena`;
+}
+Object.keys(sliders).forEach(k => {
+  const el = document.getElementById(k);
+  el.addEventListener('pointerdown', () => editing = k);
+  el.addEventListener('input', () => { editing = k; latest && renderFormation(latest); });
+  el.addEventListener('change', async () => {
+    const r = await post('/api/formation', {[k]: Number(el.value)});
+    // Hold the slider where it was released until the next config message confirms it.
+    setTimeout(() => { if (editing === k) { editing = null; lastTargets = ''; } }, r.ok ? 1500 : 0);
+  });
+});
+document.getElementById('resetFormation').onclick = () => {
+  const c = latest && latest.mission_config; if (!c) return;
+  post('/api/formation', {radius: c.radius.default, amplitude: 0.10, period: 10.0, line_wave: 20}).then(() => lastTargets = '');
+};
+
+function card(title, topic, age, big, colour, lines) {
+  const a = age === false ? '' : age === null || age === undefined ? 'no data' : (age > 2 ? `stale, ${f(age,1)} s` : `${f(age,1)} s ago`);
+  return `<div class="card"><h3>${title}<small>${a}</small></h3>${topic ? `<p class="topic">${topic}</p>` : ''}
+    <div class="big" style="color:${colour}">${big}</div>${lines.map(l => `<p>${l}</p>`).join('')}</div>`;
+}
+const esc = t => String(t ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function renderSystem(s) {
+  const S = s.status, out = [];
+  const m = S.mission;
+  out.push(card('Mission', '/swarm/mission_status', m?.age, m ? esc(m.phase) : 'No message', m ? (m.ready ? LVL('safe') : LVL('advisory')) : LVL('unknown'),
+    m ? [`Pattern ${esc(m.mission)}, elapsed ${f(m.elapsed_sec,1)} s`, `Ready: ${m.ready ? 'yes' : 'no'}`, esc(m.reason)] : ['Start the swarm launch to publish mission status.']));
+  const o = S.onboard;
+  out.push(card('Onboard landing', '/swarm/onboard_landing_status', o?.age, o ? esc(o.mode) : 'No message', o ? (o.safe ? LVL('safe') : LVL('warning')) : LVL('unknown'),
+    o ? [esc(o.reason), o.flagged_ids.length ? 'Flagged ' + esc(o.flagged_ids.join(', ')) : ''] : ['Published by gazebo_command.']));
+  const tl = S.truth_localization;
+  out.push(card('Truth localization', '/swarm/truth_localization_status', tl?.age, tl ? esc(tl.text.replace('simulation_truth: ','')) : 'No message',
+    tl ? (/valid$/.test(tl.text) ? LVL('safe') : LVL('warning')) : LVL('unknown'), tl ? [] : ['Only published when vision_mode is truth.']));
+  const sf = S.safety;
+  out.push(card('Safety supervisor', '/swarm/safety_status', sf?.age, sf ? esc(sf.mode) : 'No message', sf ? (sf.safe ? LVL('safe') : LVL('warning')) : LVL('unknown'),
+    sf ? [esc(sf.reason), `Min separation ${f(sf.min_separation)} m, tracking RMSE ${f(sf.tracking_rmse,3)} m`, sf.flagged_ids.length ? 'Flagged ' + esc(sf.flagged_ids.join(', ')) : ''] : []));
+  const vl = S.vision_localization;
+  out.push(card('Vision localization', '/vision/localization_status', vl?.age, vl ? 'Reporting' : 'No message', vl ? LVL('safe') : LVL('unknown'),
+    vl ? [`<code>${esc(vl.text.slice(0,240))}</code>`] : []));
+  const odomAges = s.drones.map((d,i) => `D${i+1} ${d.truth_age === null ? '–' : f(d.truth_age,2)+' s'}`).join(', ');
+  out.push(card('Data freshness', '', false, '', css('--ink'),
+    [`Gazebo odometry: ${odomAges}`, `Estimated state: ${s.estimate_age === null ? 'no data' : f(s.estimate_age,2)+' s'}`,
+     `Collision monitor: ${s.collision.age === null ? 'no data' : f(s.collision.age,2)+' s'}`]));
+  document.getElementById('system').innerHTML = out.join('');
+}
+
+function record(s, minNow, minPred) {
+  if (s.sim_time === lastSim) return;
+  if (lastSim !== null && s.sim_time < lastSim - 1) history = []; // sim reset
+  lastSim = s.sim_time;
+  history.push({ t: s.sim_time, sep: minNow, pred: minPred, status: s.collision.status,
+    d: s.drones.map(d => d.truth ? { x: d.truth.p[0], y: d.truth.p[1], z: d.truth.p[2], vx: d.truth.v[0], vy: d.truth.v[1], vz: d.truth.v[2],
+      speed: d.truth.speed, roll: d.truth.rpy_deg[0], pitch: d.truth.rpy_deg[1], yaw: d.truth.rpy_deg[2], level: d.collision.level,
+      near: d.collision.distance_m } : null) });
+  if (history.length > HISTORY_MAX) history.splice(0, history.length - HISTORY_MAX);
+}
+
+document.getElementById('metric').onchange = () => latest && drawTrend(latest);
+window.addEventListener('resize', () => latest && render(latest));
+
+document.getElementById('exportCsv').onclick = () => {
+  const cols = ['x','y','z','vx','vy','vz','speed','roll','pitch','yaw','level','near'];
+  const head = ['sim_time','min_separation','min_predicted','swarm_status', ...IDS.flatMap(id => cols.map(c => `${id}_${c}`))];
+  const lines = [head.join(',')].concat(history.map(h => [h.t, h.sep ?? '', h.pred ?? '', h.status,
+    ...h.d.flatMap(d => cols.map(c => d && d[c] !== null && d[c] !== undefined ? d[c] : ''))].join(',')));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/csv'}));
+  a.download = `swarm_telemetry_${new Date().toISOString().replace(/[:.]/g,'-')}.csv`; a.click();
+  toast(`Exported ${history.length} samples`);
+};
+
+/* ---------- commands ---------- */
+let toastTimer;
+function toast(msg, bad) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.className = 'show' + (bad ? ' bad' : '');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = '', 4500);
+}
+async function post(url, body) {
+  try {
+    const r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    const j = await r.json(); toast(j.message, !j.ok); return j;
+  } catch (e) { toast('Dashboard server unreachable: ' + e.message, true); return {ok:false}; }
+}
+document.querySelectorAll('[data-action]').forEach(b => b.onclick = async () => {
+  b.disabled = true;
+  await post('/api/service', {action: b.dataset.action});
+  b.disabled = false;
+});
+
+/* ---------- link ---------- */
+function setLink(ok, text) {
+  document.getElementById('link').textContent = text;
+  document.getElementById('linkDot').style.background = ok ? css('--safe') : css('--critical');
+}
+let lastMsg = 0;
+function connect() {
+  const es = new EventSource('/api/stream');
+  es.onmessage = ev => { lastMsg = Date.now(); setLink(true, 'Live'); try { render(JSON.parse(ev.data)); } catch (e) { console.error(e); } };
+  es.onerror = () => { setLink(false, 'Reconnecting'); es.close(); setTimeout(connect, 1500); };
+}
+setInterval(() => { if (Date.now() - lastMsg > 3000) setLink(false, lastMsg ? 'No updates' : 'Connecting'); }, 1000);
+connect();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+# Multi-Drone Vision Localization Configuration
+# Coordinate Convention: Right-handed 3D Arena Frame in meters
+#   Origin (0, 0, 0) : Reference floor corner
+#   +X, +Y           : Along arena floor walls (meters)
+#   +Z               : Vertically upward from floor (altitude in meters)
+
+mode: "sim"  # Allowed values: "sim" or "hardware"
+
+num_drones: 4
+
+# Known floor launch pad coordinates [x, y, z] in meters (Arena Frame).
+# Used by pipe.lock_ids() prior to takeoff to permanently bind drone_id 0..N-1.
+start_positions:
+  - [0.75, 1.50, 0.00]
+  - [1.25, 1.50, 0.00]
+  - [1.75, 1.50, 0.00]
+  - [2.25, 1.50, 0.00]
+
+# 3D Arena safety bounding box in meters.
+# Note: z_min is set to -0.10 m so floor-level markers (z = 0.0 m) with vertical
+# camera measurement jitter (+/- 0.035 m) are never falsely rejected before takeoff.
+arena_bounds:
+  x_min: 0.00
+  x_max: 3.00
+  y_min: 0.00
+  y_max: 3.00
+  z_min: -0.10
+  z_max: 3.05
+
+# Overhead camera parameters
+# P_arena = R @ P_cam + T
+# Default R represents an overhead camera at (1.5, 1.5, 3.0) m pointing straight down:
+#   +X_cam -> +X_arena, +Y_cam -> -Y_arena, +Z_cam (optical depth) -> -Z_arena
+#   det(R) = +1.0, R.T @ R = I
+camera:
+  fps: 30.0
+  resolution: [1280, 720]
+  K:
+    - [920.0, 0.0, 640.0]
+    - [0.0, 920.0, 360.0]
+    - [0.0, 0.0, 1.0]
+  dist_coeffs: [0.0, 0.0, 0.0, 0.0, 0.0]
+  R:
+    - [1.0, 0.0, 0.0]
+    - [0.0, -1.0, 0.0]
+    - [0.0, 0.0, -1.0]
+  T: [1.50, 1.50, 3.00]
+
+# 3-Stage Validation Gating & ID Association thresholds
+gating:
+  max_frame_staleness_s: 0.150   # Reject frames older than 150 ms (now_ts - capture_ts)
+  mahalanobis_df: 3              # 3 DOF for [x, y, z] position innovation
+  stage1_chi2_threshold: 7.815   # Chi-square 95% confidence for 3 DOF (active OK tracks)
+  stage2_chi2_threshold: 16.266  # Chi-square 99.9% confidence for 3 DOF (coasting DEGRADED tracks)
+  ambiguity_margin_d2: 2.0       # Minimum D^2 gap between best and 2nd-best match before flagging low_confidence
+  lock_max_distance_m: 0.50      # Max 3D Euclidean error (m) allowed during pre-takeoff lock_ids()
+
+# Vectorized 6-DOF Constant-Velocity Kalman Tracker & Watchdog parameters
+tracker:
+  sigma_accel_xy: 1.50           # Process noise acceleration std dev in X, Y (m/s^2)
+  sigma_accel_z: 0.80            # Process noise acceleration std dev in Z (m/s^2)
+  sigma_meas_xy: 0.015           # Camera measurement noise std dev in X, Y (m) -> 1.5 cm
+  sigma_meas_z: 0.035            # Camera measurement noise std dev in Z (m) -> 3.5 cm
+  init_pos_std: 0.05             # Initial position std dev (m)
+  init_vel_std: 0.20             # Initial velocity std dev (m/s)
+  min_dt_s: 0.0001               # Minimum prediction step clamp (s)
+  max_dt_s: 0.50                 # Maximum prediction step clamp (s)
+  ok_timeout_s: 0.10             # time_since_update <= 0.10 s -> status "OK"
+  lost_timeout_s: 0.50           # 0.10 s < time_since_update <= 0.50 s -> "DEGRADED"; > 0.50 s -> "LOST"
+
+# Synthetic SimDetector fault-injection settings (used when mode == "sim")
+simulation:
+  seed: 42
+  pos_noise_std_xy: 0.015        # Simulated Gaussian noise std dev in X, Y (m)
+  pos_noise_std_z: 0.035         # Simulated Gaussian noise std dev in Z (m)
+  dropout_prob: 0.05             # Per-drone per-frame marker dropout probability [0, 1]
+  false_positive_rate: 0.10      # Poisson mean false detections per frame (>= 0)
+  outlier_prob: 0.02             # Per-detection probability of large glitch offset [0, 1]
+  outlier_scale_m: 0.60          # Uniform glitch magnitude range (m)

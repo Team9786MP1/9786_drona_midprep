@@ -1,0 +1,19 @@
+{
+  "session_date": "",
+  "slot": "",
+  "operator": "",
+  "onsite_operator": "",
+  "drone_board": "Pluto 1.2 / Primus V5",
+  "installed_firmware_version_and_hash": "",
+  "camera_model_resolution_fps": "",
+  "calibration_id": "",
+  "mission_and_attempt": "",
+  "tests_completed": [],
+  "tests_not_completed": [],
+  "camera_occlusions_or_lighting": "",
+  "wifi_or_telemetry_issues": "",
+  "control_saturation_or_drift": "",
+  "landing_and_reconnect_observations": "",
+  "limitations_and_challenges": "",
+  "independent_reference_method_and_uncertainty": "NOT MEASURED"
+}

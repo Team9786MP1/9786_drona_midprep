@@ -1,0 +1,11 @@
+drone,phase,samples,rms_err_xy_m,max_err_xy_m,rms_err_z_m,max_err_z_m,mean_speed_mps
+d1,circle_wave,471,0.149,0.284,0.113,0.274,0.262
+d1,formation,60,0.080,0.131,0.067,0.120,0.143
+d1,stabilize,20,0.084,0.108,0.151,0.210,0.118
+d1,takeoff,117,0.197,0.450,0.175,0.288,0.156
+d2,circle_wave,515,0.171,0.407,0.083,0.159,0.267
+d2,emergency_landing,9,0.257,0.276,0.021,0.027,0.087
+d2,formation,60,0.117,0.185,0.108,0.239,0.196
+d2,stabilize,20,0.071,0.149,0.234,0.257,0.271
+d2,takeoff,120,0.162,0.332,0.243,0.482,0.201
+d1-d2,closest separation,,0.514,,,,

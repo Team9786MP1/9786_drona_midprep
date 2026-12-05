@@ -1,0 +1,12 @@
+results/
+**/__pycache__/
+*.tar.gz
+.git/
+build/
+install/
+log/
+BUILD_RESULT.json
+reference/
+**/git.file
+**/*.before-*
+**/.DS_Store

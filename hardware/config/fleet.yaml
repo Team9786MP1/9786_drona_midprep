@@ -1,0 +1,16 @@
+# Drones this team flies, in the order swarm_ctl uses them ( --drones N takes the first N ).
+# mac: from the hotspot's "Connected devices" list ( Settings > Network > Mobile hotspot ).
+# A drone with an empty mac is matched by its ESP name: ESP_51AF30 has a MAC ending 51:af:30.
+# marker_id: the ArUco tag on that drone ( docs/markers ).
+- name: ESP_51AF30
+  mac: 2c:f4:32:51:af:30
+  marker_id: 0
+- name: ESP_51AE9B
+  mac: 2c:f4:32:51:ae:9b
+  marker_id: 1
+- name: ESP_11E1A6
+  mac: ''
+  marker_id: 6
+- name: ''
+  mac: ''
+  marker_id: 3

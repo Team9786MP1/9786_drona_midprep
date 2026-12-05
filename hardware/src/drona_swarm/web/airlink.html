@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airlink | Swarm testing</title>
+<style>body{font:16px system-ui;background:#101820;color:#edf2f5;margin:0 auto;padding:24px;max-width:1400px}h1{font-size:28px}button,a{display:inline-block;padding:10px 16px;margin:5px;border:0;border-radius:6px;background:#c4f46e;color:#101820;text-decoration:none;cursor:pointer}button:disabled{opacity:.5;cursor:default}.land{background:#ff9b83}video,img{width:48%;border-radius:8px;background:#000}pre{white-space:pre-wrap;background:#19262f;padding:16px;overflow-wrap:anywhere}select{max-width:360px;padding:8px}small{color:#b1c3ce}label{display:inline-block;margin:8px}details{margin-top:16px}#live{margin:20px 0}#live h2{font-size:20px;margin:0}.lv-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pill{background:#19262f;border-radius:14px;padding:5px 12px;font-size:14px;color:#b1c3ce}.pill.go{color:#c4f46e}.pill.bad{color:#ff9b83}
+.lv-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:12px 0}
+.card{background:#19262f;border-radius:8px;border-top:4px solid;padding:10px 12px;font-size:14px}.card .ch{display:flex;justify-content:space-between;margin-bottom:6px}.card .ch span{color:#b1c3ce;font-size:13px}
+.card .row{margin:3px 0}.card .num{color:#b1c3ce;font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#6b7d88}.dot.ok{background:#4cc38a}.dot.warn{background:#f2c14e}.dot.bad{background:#ff6b5b}
+.chk{margin-top:8px;padding:5px 8px;border-radius:5px;font-size:13px;background:#13311f;color:#7ee2a8}.chk.bad{background:#3a1f1a;color:#ff9b83}
+.lv-tools{display:flex;flex-wrap:wrap;align-items:center;gap:2px}.ghost{background:#26343d;color:#edf2f5}.sm{padding:3px 9px;margin:0 0 0 8px;font-size:12px}
+.lv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:12px;margin-top:8px}.lv-fig{margin:0;background:#19262f;border-radius:8px;padding:8px}.lv-fig.wide{grid-column:1/-1}
+.lv-fig figcaption{font-size:14px;margin:2px 4px 6px}.lv-fig figcaption small{margin-left:6px}.lv-fig canvas{width:100%;display:block}
+.lv-tip{position:absolute;z-index:5;background:#0b1217;border:1px solid #2b3a44;border-radius:6px;padding:7px 10px;font-size:12px;pointer-events:none;max-width:520px}
+</style></head>
+<body><h1>Airlink | Swarm testing</h1>
+<p>Use the browser on the remote Airlink computer connected to the arena camera. The camera stays in the browser; frames are sent to this application over HTTP.</p>
+<p><label>Camera <select id="device"><option value="">Default camera</option></select></label>
+<button id="refresh">Refresh camera list</button><button id="camera" disabled>Start camera</button><button id="stopCamera">Stop camera</button><button id="snapshot">Calibration snapshot</button><a href="/dashboard" target="_blank" rel="noopener">Team dashboard</a></p>
+<p id="resolution">Loading capture configuration…</p>
+<label><input type="checkbox" id="lockFocus" checked>Request fixed focus</label> <label title="Short exposure stops motion blur on flying drone tags; needs a well lit arena. 0 = camera automatic.">Exposure ms (0 = auto) <input type="number" id="exposureMs" value="0" min="0" max="33" step="0.5" style="width:4em"></label> <label title="Frames uploading at once: 2 keeps one slow frame from leaving a tracking gap.">Frames in flight <input type="number" id="inflight" value="2" min="1" max="3" step="1" style="width:3em"></label> <label title="JPEG quality of uploaded frames: lower is faster, too low can lose small tags.">JPEG quality <input type="number" id="jpegQ" value="0.85" min="0.5" max="0.95" step="0.05" style="width:4em"></label>
+<p><button data-action="line_wave">Start line wave</button><button data-action="circle_wave">Start circle wave</button><button data-action="line_circle">Start line → circle</button><button class="land" id="land">Land all drones</button></p>
+<p><button id="hover">Hover test: take off, 1 m, hold 5 s, land</button> <small>No camera or calibration checks: drone links, flight enable and Land all drones still apply. XY is not held.</small></p>
+<small>Flight requires verified calibration and hardware settings, valid tracking and explicit flight enable. Stopping the camera during flight requests onboard landing. Restart the application after touchdown for a new attempt.</small>
+<section id="live" aria-label="Live flight data">
+<div class="lv-head"><h2>Live flight</h2><span id="lvSwarm" class="pill">Waiting for the flight stack…</span></div>
+<div id="lvCards" class="lv-cards"></div>
+<div class="lv-tools">
+ <label>Window <select id="lvWin"><option value="30">30 s</option><option value="60" selected>60 s</option><option value="120">2 min</option><option value="0">whole session</option></select></label>
+ <button id="lvPause" class="ghost">Pause</button><button id="lvClear" class="ghost">Clear</button>
+ <button id="lvPngAll" class="ghost">Save all charts ( PNG )</button><button id="lvCsv" class="ghost">Export live CSV</button>
+ <button id="lvRun">Download run report + plots ( zip )</button><small id="lvMsg"></small>
+</div>
+<div class="lv-grid">
+ <figure class="lv-fig"><figcaption>Trajectory, top view <button class="ghost sm" data-png="top">PNG</button></figcaption><canvas id="cvTop" data-kind="top" height="430"></canvas></figure>
+ <figure class="lv-fig"><figcaption>Position x, y, z <small>solid measured, dashed reference</small> <button class="ghost sm" data-png="pos">PNG</button></figcaption><canvas id="cvPos" data-kind="pos" height="430"></canvas></figure>
+ <figure class="lv-fig"><figcaption>Velocity vx, vy, vz <small>camera estimate</small> <button class="ghost sm" data-png="vel">PNG</button></figcaption><canvas id="cvVel" data-kind="vel" height="430"></canvas></figure>
+ <figure class="lv-fig"><figcaption>Attitude roll, pitch, yaw <small>flight-controller telemetry</small> <button class="ghost sm" data-png="att">PNG</button></figcaption><canvas id="cvAtt" data-kind="att" height="430"></canvas></figure>
+ <figure class="lv-fig wide"><figcaption>Battery <small>dashed line: minimum for arming</small> <button class="ghost sm" data-png="bat">PNG</button></figcaption><canvas id="cvBat" data-kind="bat" height="190"></canvas></figure>
+</div>
+<div id="lvTip" class="lv-tip" hidden></div>
+</section>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const DARK={bg:'#19262f',fg:'#edf2f5',muted:'#9fb3bf',grid:'#2b3a44',axis:'#4a5c68',box:'#ff9b83',
+  series:['#338ced','#e76624','#00a888','#d28e05']};
+const LIGHT={bg:'#ffffff',fg:'#191919',muted:'#666666',grid:'#e4e4e4',axis:'#9a9a9a',box:'#d4482c',
+  series:['#257de0','#f47230','#00b894','#f2a600']};
+const MAXS=12000;                       // 20 min at 10 Hz
+let buf=[],paused=false,last=null,hover=null;
+const PANELS={
+ pos:[['x','m',d=>d.p&&d.p[0],d=>d.ref&&d.ref[0]],['y','m',d=>d.p&&d.p[1],d=>d.ref&&d.ref[1]],['z','m',d=>d.p&&d.p[2],d=>d.ref&&d.ref[2]]],
+ vel:[['vx','m/s',d=>d.v&&d.v[0]],['vy','m/s',d=>d.v&&d.v[1]],['vz','m/s',d=>d.v&&d.v[2]]],
+ att:[['roll','deg',d=>d.roll],['pitch','deg',d=>d.pitch],['yaw','deg',d=>d.yaw]],
+ bat:[['battery','V',d=>d.battery]]};
+const num=v=>typeof v==='number'&&isFinite(v);
+const fx=(v,n=2)=>num(v)?v.toFixed(n):'–';
+
+function window_(){const w=Number($('#lvWin').value);if(!buf.length)return [];let i=0;
+  if(w){const t0=buf[buf.length-1].t-w;i=buf.length-1;while(i>0&&buf[i-1].t>=t0)i--;}
+  const part=buf.slice(i),step=Math.ceil(part.length/1500);   // at most ~1500 points a line keeps drawing light
+  return step>1?part.filter((_,k)=>k%step===0||k===part.length-1):part;}
+function ids(){const s=last||buf[buf.length-1];return s?s.drones.map(d=>d.id):[];}
+
+function setup(cv,w,h,scale){cv.width=Math.round(w*scale);cv.height=Math.round(h*scale);const c=cv.getContext('2d');c.setTransform(scale,0,0,scale,0,0);return c;}
+function legend(c,th,x,y,names){c.font='12px system-ui';c.textBaseline='middle';
+  names.forEach((n,i)=>{c.fillStyle=th.series[i%4];c.beginPath();c.arc(x+5,y,4.5,0,7);c.fill();c.fillStyle=th.fg;c.fillText(n,x+14,y);x+=c.measureText(n).width+34;});}
+function niceStep(span,n){const r=span/n,p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p;return (m<1.5?1:m<3?2:m<7?5:10)*p;}
+
+function drawTop(c,th,W,H,data){
+  c.fillStyle=th.bg;c.fillRect(0,0,W,H);
+  const lim=1.5,pad=34,S=Math.min(W-2*pad,H-2*pad-18),ox=(W-S)/2,oy=pad+18;
+  const X=x=>ox+(x+lim)/(2*lim)*S,Y=y=>oy+(lim-y)/(2*lim)*S;
+  c.strokeStyle=th.grid;c.lineWidth=1;c.font='11px system-ui';c.fillStyle=th.muted;c.textAlign='center';c.textBaseline='top';
+  for(let v=-1.5;v<=1.501;v+=.5){c.beginPath();c.moveTo(X(v),Y(lim));c.lineTo(X(v),Y(-lim));c.stroke();c.beginPath();c.moveTo(X(-lim),Y(v));c.lineTo(X(lim),Y(v));c.stroke();
+    c.fillText(v.toFixed(1),X(v),Y(-lim)+4);}
+  c.textAlign='right';c.textBaseline='middle';for(let v=-1.5;v<=1.501;v+=.5)c.fillText(v.toFixed(1),X(-lim)-5,Y(v));
+  c.textAlign='center';c.fillText('x [m]',X(0),H-8);c.save();c.translate(X(-lim)-38,Y(0));c.rotate(-Math.PI/2);c.fillText('y [m]',0,0);c.restore();
+  c.strokeStyle=th.axis;c.strokeRect(X(-lim),Y(lim),S,S);
+  const box=(last&&last.box)||[1.25,1.25];c.setLineDash([5,4]);c.strokeStyle=th.box;c.strokeRect(X(-box[0]),Y(box[1]),X(box[0])-X(-box[0]),Y(-box[1])-Y(box[1]));c.setLineDash([]);
+  const names=ids();
+  names.forEach((id,k)=>{const col=th.series[k%4];
+    // reference trail ( dashed, thin ) then measured trail
+    c.strokeStyle=col;c.globalAlpha=.55;c.setLineDash([4,4]);c.lineWidth=1.2;c.beginPath();let pen=false;
+    for(const s of data){const d=s.drones[k];if(d&&d.ref){pen?c.lineTo(X(d.ref[0]),Y(d.ref[1])):c.moveTo(X(d.ref[0]),Y(d.ref[1]));pen=true;}else pen=false;}
+    c.stroke();c.setLineDash([]);c.globalAlpha=1;c.lineWidth=2;c.beginPath();pen=false;
+    for(const s of data){const d=s.drones[k];if(d&&d.p){pen?c.lineTo(X(d.p[0]),Y(d.p[1])):c.moveTo(X(d.p[0]),Y(d.p[1]));pen=true;}else pen=false;}
+    c.stroke();
+    const now=data.length?data[data.length-1].drones[k]:null;
+    if(now&&now.ref){c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.arc(X(now.ref[0]),Y(now.ref[1]),7,0,7);c.stroke();}
+    if(now&&now.p){c.fillStyle=th.bg;c.beginPath();c.arc(X(now.p[0]),Y(now.p[1]),7,0,7);c.fill();c.fillStyle=col;c.beginPath();c.arc(X(now.p[0]),Y(now.p[1]),5,0,7);c.fill();
+      c.fillStyle=th.fg;c.font='12px system-ui';c.textAlign='left';c.textBaseline='bottom';c.fillText(id,X(now.p[0])+8,Y(now.p[1])-4);}
+  });
+  c.textAlign='left';legend(c,th,ox,12,names);
+  c.fillStyle=th.muted;c.font='11px system-ui';c.textAlign='right';c.textBaseline='middle';c.fillText('line: measured · dashed: reference · ring: target now · red dashes: safety box',W-8,12);
+}
+
+function drawSeries(c,th,W,H,data,kind){
+  c.fillStyle=th.bg;c.fillRect(0,0,W,H);
+  const panels=PANELS[kind],names=ids(),L=54,R=12,T=26,B=26,gap=14,ph=(H-T-B-gap*(panels.length-1))/panels.length;
+  legend(c,th,L,12,names);
+  if(data.length<2){c.fillStyle=th.muted;c.font='13px system-ui';c.textAlign='center';c.fillText('No data yet',W/2,H/2);return null;}
+  const t0=data[0].t,t1=data[data.length-1].t,span=Math.max(1,t1-t0);
+  const X=t=>L+(t-t0)/span*(W-L-R);
+  const geo=[];
+  panels.forEach((pn,j)=>{
+    const [label,unit,get,ref]=pn,top=T+j*(ph+gap);
+    let lo=Infinity,hi=-Infinity;
+    for(const s of data)s.drones.forEach(d=>{for(const f of [get,ref]){if(!f)continue;const v=f(d);if(num(v)){lo=Math.min(lo,v);hi=Math.max(hi,v);}}});
+    if(kind==='bat'&&last&&num(last.min_battery)){lo=Math.min(lo,last.min_battery);hi=Math.max(hi,last.min_battery);}
+    if(!isFinite(lo)){lo=-1;hi=1;}
+    if(hi-lo<(kind==='bat'?.2:kind==='att'?4:.2)){const m=(hi+lo)/2,h=(kind==='bat'?.1:kind==='att'?2:.1);lo=m-h;hi=m+h;}
+    const padv=(hi-lo)*.08;lo-=padv;hi+=padv;
+    const Y=v=>top+ph-(v-lo)/(hi-lo)*ph;
+    const st=niceStep(hi-lo,ph>120?5:3);
+    c.strokeStyle=th.grid;c.lineWidth=1;c.font='11px system-ui';c.fillStyle=th.muted;c.textAlign='right';c.textBaseline='middle';
+    for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st){c.beginPath();c.moveTo(L,Y(v));c.lineTo(W-R,Y(v));c.stroke();c.fillText(Math.abs(v)<1e-9?'0':v.toFixed(st<.1?2:st<1?1:0),L-6,Y(v));}
+    c.strokeStyle=th.axis;c.beginPath();c.moveTo(L,top);c.lineTo(L,top+ph);c.lineTo(W-R,top+ph);c.stroke();
+    c.save();c.translate(12,top+ph/2);c.rotate(-Math.PI/2);c.textAlign='center';c.fillStyle=th.fg;c.fillText(`${label} [${unit}]`,0,0);c.restore();
+    if(kind==='bat'&&last&&num(last.min_battery)){c.setLineDash([5,4]);c.strokeStyle=th.box;c.beginPath();c.moveTo(L,Y(last.min_battery));c.lineTo(W-R,Y(last.min_battery));c.stroke();c.setLineDash([]);}
+    names.forEach((id,k)=>{const col=th.series[k%4];
+      for(const [f,dash,w,a] of [[ref,[5,4],1.2,.7],[get,[],2,1]]){if(!f)continue;
+        c.strokeStyle=col;c.lineWidth=w;c.globalAlpha=a;c.setLineDash(dash);c.beginPath();let pen=false;
+        for(const s of data){const d=s.drones[k],v=d?f(d):null;if(num(v)){pen?c.lineTo(X(s.t),Y(v)):c.moveTo(X(s.t),Y(v));pen=true;}else pen=false;}
+        c.stroke();c.setLineDash([]);c.globalAlpha=1;}});
+    geo.push({label,unit,get,ref,top,ph,Y});
+  });
+  // time axis: seconds before now
+  c.fillStyle=th.muted;c.textAlign='center';c.textBaseline='top';const ts=niceStep(span,6);
+  for(let a=0;a<=span+1e-6;a+=ts)c.fillText(a===0?'now':`-${a.toFixed(ts<1?1:0)} s`,X(t1-a),H-B+6);
+  return {X,t0,t1,span,geo,L,R,W};
+}
+
+const charts={};
+function draw(){
+  const data=window_();
+  for(const cv of document.querySelectorAll('#live canvas')){
+    const W=cv.clientWidth,H=Number(cv.getAttribute('height'))||300,c=setup(cv,W,H,window.devicePixelRatio||1);cv.style.height=H+'px';
+    charts[cv.dataset.kind]=cv.dataset.kind==='top'?(drawTop(c,DARK,W,H,data),null):drawSeries(c,DARK,W,H,data,cv.dataset.kind);
+    if(hover&&hover.cv===cv&&charts[cv.dataset.kind])crosshair(c,cv,charts[cv.dataset.kind],data);
+  }
+}
+function crosshair(c,cv,g,data){
+  const t=g.t0+(hover.x-g.L)/(g.W-g.L-g.R)*g.span;if(t<g.t0||t>g.t1)return;
+  let s=data[0];for(const q of data){if(Math.abs(q.t-t)<Math.abs(s.t-t))s=q;}
+  c.strokeStyle=DARK.muted;c.lineWidth=1;c.beginPath();c.moveTo(g.X(s.t),g.geo[0].top);c.lineTo(g.X(s.t),g.geo[g.geo.length-1].top+g.geo[g.geo.length-1].ph);c.stroke();
+  const rows=[`<b>${(g.t1-s.t).toFixed(1)} s ago</b>`];
+  for(const p of g.geo)rows.push(`${p.label}: `+s.drones.map((d,k)=>`<span style="color:${DARK.series[k%4]}">●</span> ${d.id} ${fx(p.get(d))}${p.ref&&num(p.ref(d))?' (ref '+fx(p.ref(d))+')':''}`).join('  '));
+  const tip=$('#lvTip');tip.innerHTML=rows.join('<br>');tip.hidden=false;
+  const r=cv.getBoundingClientRect();tip.style.left=Math.min(window.innerWidth-tip.offsetWidth-12,r.left+window.scrollX+hover.x+14)+'px';tip.style.top=(r.top+window.scrollY+hover.y+14)+'px';
+}
+for(const cv of document.querySelectorAll('#live canvas')){
+  if(cv.dataset.kind==='top')continue;
+  cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();hover={cv,x:e.clientX-r.left,y:e.clientY-r.top};draw();});
+  cv.addEventListener('mouseleave',()=>{hover=null;$('#lvTip').hidden=true;draw();});
+}
+
+function battClass(d){if(!num(d.battery))return 'unk';const m=(last&&last.min_battery)||3.7;return d.battery<m?'bad':d.battery<m+.2?'warn':'ok';}
+function cards(s){
+  $('#lvSwarm').textContent=`${s.stage}${s.mission?' · '+s.mission:''}${s.phase?' · '+s.phase:''}${s.safety?' · safety '+s.safety:''}${s.reason?' · '+s.reason:''}`;
+  $('#lvSwarm').className='pill '+(/LANDING|EMERGENCY/.test(s.stage)?'bad':/FLIGHT|TAKEOFF|ARMING|HOVER/.test(s.stage)?'go':'');
+  const exp=s.expected_fc||'';
+  $('#lvCards').innerHTML=s.drones.map((d,k)=>{
+    const link=!d.connected?['bad','Link lost'+(d.error?' ( '+d.error+' )':'')]:!num(d.telemetry_age)?['warn','Connected, no telemetry yet']:d.telemetry_age>.5?['warn',`Telemetry ${Math.round(d.telemetry_age*1000)} ms old`]:['ok',`Link OK · ${Math.round(d.telemetry_age*1000)} ms`];
+    const fw=d.version?(exp&&d.version!==exp?['bad',`FW ${d.version} ( expected ${exp} )`]:['ok','FW '+d.version]):['unk','FW –'];
+    const bc=battClass(d),soc=num(d.soc)?` · ${d.soc} %`:'';
+    const checks=[link[0]==='ok',fw[0]==='ok',bc==='ok'||bc==='warn',d.valid];
+    const ready=checks.every(Boolean);
+    return `<div class="card" style="border-top-color:${DARK.series[k%4]}">
+      <div class="ch"><b>${d.id}</b><span>tag ${d.tag??'–'} · ${d.ip||'–'}</span></div>
+      <div class="row"><span class="dot ${link[0]}"></span>${link[1]}</div>
+      <div class="row"><span class="dot ${fw[0]}"></span>${fw[1]}${d.armed?' · <b>ARMED</b>':''}</div>
+      <div class="row"><span class="dot ${bc}"></span>Battery <b>${fx(d.battery)} V</b>${soc}${num(d.current)?` · ${fx(d.current,1)} A`:''}</div>
+      <div class="row"><span class="dot ${d.valid?'ok':'bad'}"></span>Tag ${d.valid?'tracked':'not tracked'}</div>
+      <div class="num">roll ${fx(d.roll,1)}° · pitch ${fx(d.pitch,1)}° · yaw ${fx(d.yaw,0)}°</div>
+      <div class="num">x ${fx(d.p&&d.p[0])} · y ${fx(d.p&&d.p[1])} · z ${fx(d.p&&d.p[2])} m · ${d.v?fx(Math.hypot(d.v[0],d.v[1])):'–'} m/s</div>
+      <div class="chk ${ready?'ok':'bad'}">${ready?'Checks OK':'Not OK: '+['link','firmware','battery','tag'].filter((_,i)=>!checks[i]).join(', ')}</div></div>`;}).join('');
+}
+
+async function poll(){
+  try{const s=await(await fetch('/api/live',{cache:'no-store'})).json();last=s;cards(s);
+    if(!paused){if(buf.length&&buf[0].run!==s.run)buf=[];buf.push(s);if(buf.length>MAXS)buf.splice(0,buf.length-MAXS);}
+  }catch(e){$('#lvSwarm').textContent='Flight stack not reachable';}
+}
+setInterval(poll,100);
+let pending=false;setInterval(()=>{if(!pending&&!document.hidden){pending=true;requestAnimationFrame(()=>{draw();pending=false;});}},200);
+window.addEventListener('resize',draw);
+
+const stamp=()=>new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+function png(kind){ // re-drawn on a light background at 2x for reports
+  const src=document.querySelector(`#live canvas[data-kind="${kind}"]`),W=src.clientWidth,H=Number(src.getAttribute('height')),cv=document.createElement('canvas'),c=setup(cv,W,H,2);
+  kind==='top'?drawTop(c,LIGHT,W,H,window_()):drawSeries(c,LIGHT,W,H,window_(),kind);
+  return new Promise(r=>cv.toBlob(b=>{save(b,`${(last&&last.run)||'airlink'}_${kind}_${stamp()}.png`);r();},'image/png'));
+}
+document.querySelectorAll('[data-png]').forEach(b=>b.onclick=()=>png(b.dataset.png));
+$('#lvPngAll').onclick=async()=>{for(const k of ['top','pos','vel','att','bat'])await png(k);};
+$('#lvPause').onclick=()=>{paused=!paused;$('#lvPause').textContent=paused?'Resume':'Pause';};
+$('#lvClear').onclick=()=>{buf=[];draw();};
+$('#lvWin').onchange=draw;
+$('#lvCsv').onclick=()=>{
+  const head='time_unix,drone,x,y,z,vx,vy,vz,ref_x,ref_y,ref_z,roll_deg,pitch_deg,yaw_deg,battery_v,connected,tag_tracked,stage,phase';
+  const lines=[head];for(const s of buf)for(const d of s.drones){const p=d.p||[],v=d.v||[],r=d.ref||[];
+    lines.push([s.t.toFixed(3),d.id,p[0],p[1],p[2],v[0],v[1],v[2],r[0],r[1],r[2],d.roll,d.pitch,d.yaw,d.battery,d.connected?1:0,d.valid?1:0,s.stage,s.phase||''].map(x=>x===undefined||x===null?'':typeof x==='number'?+x.toFixed(4):x).join(','));}
+  save(new Blob([lines.join('\n')+'\n'],{type:'text/csv'}),`${(last&&last.run)||'airlink'}_live_${stamp()}.csv`);
+};
+$('#lvRun').onclick=async()=>{
+  $('#lvMsg').textContent='Making report and plots…';$('#lvRun').disabled=true;
+  try{const r=await fetch('/api/run/export',{cache:'no-store'});
+    if(!r.ok){const e=await r.json().catch(()=>({error:r.statusText}));throw Error(e.error||r.statusText);}
+    save(await r.blob(),`${(last&&last.run)||'run'}.zip`);$('#lvMsg').textContent='Downloaded.';
+  }catch(e){$('#lvMsg').textContent=e.message;}finally{$('#lvRun').disabled=false;}
+};
+})();
+</script>
+
+<p><video id="preview" muted playsinline></video><img src="/video?topic=/vision/debug/image" alt="Marker tracking overlay"></p>
+<pre id="cameraState">Camera stopped</pre><pre id="visionState">Waiting for localization status</pre>
+<details><summary>Flight status</summary><pre id="flightState">Connecting…</pre></details><pre id="response"></pre>
+<script>
+const $=s=>document.querySelector(s),video=$('#preview'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+let running=false,starting=false,seq=0,generation=0,stream=null,lastMedia=-1,config=null;
+const say=x=>$('#cameraState').textContent=x;
+// Chrome/Edge leave OverconstrainedError.message empty: show the error name and the refused constraint.
+const why=e=>e.message||[e.name,e.constraint].filter(Boolean).join(': ')||String(e);
+async function post(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return r.json();}
+async function refresh(){
+ if(!navigator.mediaDevices)return;
+ const previous=$('#device').value;
+ const devices=await navigator.mediaDevices.enumerateDevices();
+ $('#device').replaceChildren(new Option('Default camera',''));
+ for(const d of devices.filter(d=>d.kind==='videoinput'))$('#device').add(new Option(d.label||'Camera '+($('#device').length),d.deviceId));
+ if([...$('#device').options].some(o=>o.value===previous))$('#device').value=previous;
+}
+function stop(){running=false;generation++;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;say('Camera stopped');}
+$('#refresh').onclick=()=>refresh().catch(e=>say(why(e)));
+$('#camera').onclick=async()=>{
+ if(running||starting)return;starting=true;$('#camera').disabled=true;
+ try{
+  if(!window.isSecureContext||!navigator.mediaDevices)throw Error('Open http://localhost:8080 on the Airlink computer, or use HTTPS. Camera access is unavailable on a plain remote HTTP address.');
+  if(!video.requestVideoFrameCallback)throw Error('A browser supporting requestVideoFrameCallback is required.');
+  const constraints={width:{exact:config.width},height:{exact:config.height},frameRate:{ideal:config.fps}};
+  if($('#device').value)constraints.deviceId={exact:$('#device').value};
+  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:constraints});
+  const track=stream.getVideoTracks()[0],caps=track.getCapabilities?track.getCapabilities():{},notes=[];
+  if($('#lockFocus').checked){
+   if(caps.focusMode&&caps.focusMode.includes('manual')){
+    const focus=track.getSettings().focusDistance;
+    const manual={focusMode:'manual'};if(Number.isFinite(focus))manual.focusDistance=focus;
+    try{await track.applyConstraints({advanced:[manual]});}catch(e){notes.push('Fixed focus request failed: '+e.message);}
+   }else notes.push('Browser cannot lock focus on this camera; arrange a fixed focus setting on the host before calibration.');
+  }
+  const exposureMs=Number($('#exposureMs').value)||0;
+  try{localStorage.setItem('airlinkExposureMs',String(exposureMs));}catch(e){}
+  if(exposureMs>0){
+   // Chrome / Edge report exposureTime in 100-microsecond units ( 156.25 = 15.6 ms ).
+   if(caps.exposureMode&&caps.exposureMode.includes('manual')&&caps.exposureTime){
+    const units=Math.min(caps.exposureTime.max,Math.max(caps.exposureTime.min,exposureMs*10));
+    try{await track.applyConstraints({advanced:[{exposureMode:'manual',exposureTime:units}]});}
+    catch(e){notes.push('Manual exposure request failed: '+why(e));}
+   }else notes.push('Browser cannot set a manual exposure on this camera; improve the arena lighting instead.');
+  }else if(caps.exposureMode&&caps.exposureMode.includes('continuous')){
+   // 0 = auto must switch auto back on: a webcam keeps a manual exposure set earlier ( by this page or the
+   // driver's own window ) until it is told otherwise or unplugged, and the picture stays dark.
+   try{await track.applyConstraints({advanced:[{exposureMode:'continuous'}]});}
+   catch(e){notes.push('Auto exposure request failed: '+why(e));}
+  }
+  const settings=track.getSettings();
+  if(exposureMs>0&&settings.exposureMode!=='manual')notes.push('Manual exposure is not confirmed by the browser.');
+  if(settings.width!==config.width||settings.height!==config.height)throw Error('Camera resolution differs from the calibrated configuration.');
+  if($('#lockFocus').checked&&settings.focusMode!=='manual')notes.push('Fixed focus is not confirmed by the browser.');
+  const start=await post('/api/camera/start',{});if(!start.ok)throw Error(start.error);
+  video.srcObject=stream;await video.play();canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+  await post('/api/camera/settings',{settings,notes,requested:{...config,fixedFocus:$('#lockFocus').checked,exposureMs}});
+  running=true;seq=0;lastMedia=-1;track.onended=()=>{stop();say('Camera disconnected; tracking will expire.');};
+  await refresh();loop(++generation);
+ }catch(e){stop();say(why(e));}finally{starting=false;$('#camera').disabled=false;}
+};
+function nextFrame(){return new Promise(resolve=>video.requestVideoFrameCallback((t,m)=>resolve(m)));}
+async function loop(current){
+ // Several frames in flight: while one uploads or is processed the next is already captured, so one slow
+ // frame no longer leaves a gap. Each worker still takes its ticket before its frame is captured.
+ const n=Math.min(3,Math.max(1,Math.round(Number($('#inflight').value)||2)));
+ const q=Math.min(.95,Math.max(.5,Number($('#jpegQ').value)||.85));
+ try{localStorage.setItem('airlinkInflight',String(n));localStorage.setItem('airlinkJpegQ',String(q));}catch(e){}
+ await Promise.all(Array.from({length:n},(_,i)=>worker(current,q,i)));
+}
+async function worker(current,quality,index){
+ let carried=null;   // ticket returned with the previous upload: saves a round trip
+ if(index)await new Promise(r=>setTimeout(r,15*index));
+ while(running&&current===generation){
+  try{
+   let ticket=carried&&performance.now()-carried.at<60?carried.ticket:null;carried=null;
+   if(!ticket){const t=await(await fetch('/api/camera/ticket',{cache:'no-store'})).json();if(!t.ticket)throw Error(t.error);ticket=t;}
+   const afterTicket=performance.now(),metadata=await nextFrame();
+   if(!running||current!==generation)break;
+   if(Number.isFinite(metadata.captureTime)&&metadata.captureTime<afterTicket)continue;
+   if(metadata.mediaTime<=lastMedia)continue;lastMedia=metadata.mediaTime;   // each frame goes to one worker
+   const frameSeq=++seq;
+   const shot=new OffscreenCanvas(video.videoWidth,video.videoHeight);shot.getContext('2d').drawImage(video,0,0);
+   const blob=await shot.convertToBlob({type:'image/jpeg',quality});
+   if(!blob)throw Error('JPEG encoding failed');
+   const res=await fetch('/api/camera/frame',{method:'POST',headers:{'Content-Type':'image/jpeg','X-Capture-Ticket':ticket.ticket,'X-Frame-Sequence':String(frameSeq),'X-Media-Time':String(metadata.mediaTime)},body:blob});
+   const data=await res.json();
+   if(data.ticket)carried={ticket:data.ticket,at:performance.now()};
+   if(data.ok)say(`Frame ${frameSeq} | processing/upload bound ${(data.latency_bound_s*1000).toFixed(0)} ms | ${video.videoWidth}×${video.videoHeight} | ${$('#inflight').value} in flight`);
+   else if(!/out-of-order/.test(data.error||''))say(data.error);   // a frame overtaken by a newer one is harmless
+  }catch(e){say(why(e));await new Promise(r=>setTimeout(r,150));}
+ }
+}
+$('#stopCamera').onclick=stop;
+$('#snapshot').onclick=()=>{if(!running)return;const shot=document.createElement('canvas');shot.width=video.videoWidth;shot.height=video.videoHeight;shot.getContext('2d').drawImage(video,0,0);shot.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`calibration_${Date.now()}.jpg`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);},'image/jpeg',.98);};
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=async()=>{$('#response').textContent=JSON.stringify(await post('/api/service',{action:b.dataset.action}),null,2);});
+try{const v=localStorage.getItem('airlinkExposureMs');if(v!==null)$('#exposureMs').value=v;}catch(e){}
+try{for(const [k,id] of [['airlinkInflight','#inflight'],['airlinkJpegQ','#jpegQ']]){const v=localStorage.getItem(k);if(v!==null)$(id).value=v;}}catch(e){}
+$('#hover').onclick=async()=>{if(!confirm('Hover test: both drones take off together, climb to 1 m, hold 5 s and land. Arena clear?'))return;$('#response').textContent=JSON.stringify(await post('/api/hardware/hover',{}),null,2);};
+$('#land').onclick=async()=>{$('#response').textContent=JSON.stringify(await post('/api/hardware/land',{}),null,2);};
+setInterval(async()=>{try{
+ const [hw,cv]=await Promise.all([fetch('/api/hardware').then(r=>r.json()),fetch('/api/camera/status').then(r=>r.json())]);
+ $('#flightState').textContent=JSON.stringify(hw,null,2);$('#visionState').textContent=JSON.stringify(cv,null,2);
+}catch(e){}},500);
+(async()=>{try{config=await(await fetch('/api/camera/config')).json();$('#resolution').textContent=`Configured capture: ${config.width}×${config.height}, requested ${config.fps} fps. Change hardware.yaml and recalibrate to use another resolution.`;$('#camera').disabled=false;await refresh();}catch(e){say('Cannot load camera configuration: '+e.message);}})();
+</script></body></html>

@@ -1,0 +1,13 @@
+# build outputs and run results ( every folder has its own .gitignore as well )
+build/
+install/
+log/
+__pycache__/
+*.pyc
+hardware/results/*
+!hardware/results/.gitkeep
+firmware/obj/
+*.hex
+*.elf
+.DS_Store
+Thumbs.db
